@@ -84,13 +84,13 @@ Run in order. For testing an idea with real people before building.
 
 Run in order, once per feature. A user who already has a spec can start at step 3.
 
-**Sizes.** mt-discovery picks a size, and the size decides which steps run (`mt-discovery/references/sizes.md`): **small** is discovery in chat → mt-build → mt-ship with no docs; **medium** skips mt-plan and writes one combined `03-spec.md` with the tasks; **large** runs every step below.
+**Sizes.** mt-discovery picks a size, and the size decides which steps run (`mt-discovery/references/sizes.md`): **small** is discovery in chat → mt-build → mt-ship with no docs; **medium** is the default: one combined `03-spec.md` with the tasks, then mt-build (which also proves it), mt-review and mt-ship, with no mt-plan or mt-verify; **large** runs every step below.
 
 1. **mt-discovery** — interview before code; find the riskiest unknown. → `molten-docs/loop/<slug>/01-discovery.md`
 2. **mt-spec** — testable spec with acceptance criteria. → `molten-docs/loop/<slug>/03-spec.md`
-3. **mt-plan** — vertical-slice tasks with checkpoints. → `molten-docs/loop/<slug>/04-plan.md`
+3. **mt-plan** — large changes only: vertical-slice tasks with checkpoints. → `molten-docs/loop/<slug>/04-plan.md`
 4. **mt-build** — implement one slice at a time, test first; records task status in the task source (tracker issues, or the plan when there's no tracker).
-5. **mt-verify** — prove every acceptance criterion with evidence; debug failures. → `molten-docs/loop/<slug>/05-verify.md`
+5. **mt-verify** — large changes only, or to debug: prove every acceptance criterion with evidence. → `molten-docs/loop/<slug>/05-verify.md`
 6. **mt-review** — pre-merge review by fresh-context Spec and Quality reviewers, with severity-labelled findings. → `molten-docs/loop/<slug>/06-review.md`
 7. **mt-ship** — final gates (build, tests, gitleaks, audit), tidy, PR, tracker close-out, then a short retro. Never merges. → `molten-docs/loop/<slug>/07-ship.md`, `molten-docs/loop/<slug>/08-retro.md`
 
@@ -125,14 +125,14 @@ The spec is the handoff between the two disciplines. The product flow feeds the 
 | `loop/<slug>/02-prototype.md`, no spec | Detour done | **mt-spec** |
 | `loop/<slug>/03-spec.md` `status: draft` | Spec unfinished | **mt-spec** to finish and approve |
 | `loop/<slug>/03-spec.md` `size: medium`, `approved` / `in-progress` | Building | **mt-build**, from the next unticked task in the spec |
-| `loop/<slug>/03-spec.md` `size: medium`, `done`, no verify | Built | **mt-verify** |
+| `loop/<slug>/03-spec.md` `size: medium`, `done`, no review | Built and proven | **mt-review** |
 | `loop/<slug>/03-spec.md` `status: approved`, no plan (large, or no `size`) | Ready to plan | **mt-plan** |
 | `loop/<slug>/04-plan.md` `draft` | Plan unfinished | **mt-plan** to finish and approve |
 | `loop/<slug>/04-plan.md` `approved` / `in-progress` | Building | **mt-build**, from the next ready task (lowest wave, not claimed). Read status from the task source: issues with a tracker, plan checkboxes without |
 | `loop/<slug>/04-plan.md` `done`, no verify | Built | **mt-verify** |
 | `loop/<slug>/05-verify.md` `verdict: fail` / `partial` | Not proven | **mt-build** to fix, then **mt-verify** again |
 | `loop/<slug>/05-verify.md` `verdict: pass`, no review | Proven | **mt-review** |
-| `loop/<slug>/06-review.md` `request-changes`, `round: full` | Changes needed | **mt-build** for the fixes, then **mt-verify** on what they touch and an **mt-review** re-check |
+| `loop/<slug>/06-review.md` `request-changes`, `round: full` | Changes needed | **mt-build** for the fixes (large: then **mt-verify** on what they touch), then an **mt-review** re-check |
 | `loop/<slug>/06-review.md` `request-changes`, `round: re-check` | Blocker still open after the re-check | The user decides: fix it once more by hand, ship with it noted, or drop the change. Don't start another review round |
 | `loop/<slug>/06-review.md` `approve` / `approve-with-suggestions`, no ship | Ready to ship | **mt-ship** |
 | `loop/<slug>/07-ship.md` `result: blocked` | Ship gate failed | The skill named under "Blocked on" (usually **mt-build** → **mt-verify**), then **mt-ship** again |
@@ -165,7 +165,7 @@ Not every job needs the whole loop. Use these when they fit:
 | Situation | Route |
 | --- | --- |
 | Small change (a value, wording, one rule, a fix in one place) | **mt-discovery**, which sizes it small, asks a few questions in chat and carries on to **mt-build** → **mt-ship**, with no docs |
-| Something is broken | **mt-verify** (debugs from root cause) → **mt-build** for the fix → **mt-review** |
+| Something is broken | **mt-verify** (debugs from root cause) → **mt-build** for the fix |
 | A diff or PR to check | **mt-review** |
 | Approved branch, just needs a PR | **mt-ship** |
 | Spec already written elsewhere | **mt-plan** (point it at that spec) |

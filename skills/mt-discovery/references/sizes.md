@@ -4,7 +4,7 @@ Every loop skill reads this. It matches how much process a change gets to how bi
 
 ## Pick the size
 
-**mt-discovery** picks the size once it has read the code and heard the problem. It states it in one line ("This looks **medium**: one feature in the bookings area") and the user can override it with one word. When in doubt between two sizes, pick the smaller one and say so; it's cheap to grow.
+**mt-discovery** picks the size once it has read the code and heard the problem. It states it in one line ("This looks **medium**: one feature in the bookings area") and the user can override it with one word. **Medium is the default.** Pick small when the change clearly fits it, and large only when something in its row is true. When in doubt between two sizes, pick the smaller one and say so; it's cheap to grow.
 
 | Size | Fits | Examples |
 | --- | --- | --- |
@@ -21,8 +21,10 @@ Every loop skill reads this. It matches how much process a change gets to how bi
 | Size | Steps | Docs in `molten-docs/loop/<slug>/` | Approvals |
 | --- | --- | --- | --- |
 | **small** | **mt-discovery** in chat, including the group check for the rule that changes → **mt-build** with a one-line plan and a self-check → **mt-ship** | None. Each step reports in chat | Push and open the PR |
-| **medium** | **mt-discovery** in chat → **mt-spec**, which writes one combined file with the tasks → **mt-build** → **mt-verify** → **mt-review** → **mt-ship** | `03-spec.md` (about 600 words), `05-verify.md` (one table), `06-review.md`, `07-ship.md` | The rules in `03-spec.md`, then push and open the PR |
+| **medium** | **mt-discovery** in chat → **mt-spec**, which writes one combined file with the tasks → **mt-build**, which builds it and proves each criterion → **mt-review** → **mt-ship** | `03-spec.md` (about 600 words, with the evidence added at the end), `06-review.md`, `07-ship.md` | The rules in `03-spec.md`, then push and open the PR |
 | **large** | The full loop: **mt-discovery** → optional **mt-prototype** → **mt-spec** → **mt-plan** → **mt-build** → **mt-verify** → **mt-review** → **mt-ship** | All of them | Spec, plan, then push and open the PR |
+
+The steps every size keeps are the ones a capable model won't do unprompted: asking what the user hasn't said, a second pair of eyes that didn't write the code, and the gates before anything is pushed. Specs, plans and verification reports are for work big enough to need them.
 
 Skipping a step that the size leaves out is the process, not a shortcut. Skipping one it includes needs the user to ask.
 
@@ -45,7 +47,7 @@ Skipping a step that the size leaves out is the process, not a shortcut. Skippin
 Long sessions get expensive: each turn re-reads the whole conversation. The docs carry the state, so the steps that don't need the user can start clean. This applies to **medium** and **large** changes; a small change stays in one session.
 
 - **In the main session:** mt-discovery, mt-prototype, mt-spec and mt-plan, which talk to the user, and mt-review, which spawns its own reviewers and only needs the docs and the diff.
-- **In a fresh subagent:** mt-build and mt-verify, when the host can spawn subagents. Send the prompt below, then relay its result to the user in a few lines.
+- **In a fresh subagent:** mt-build, and mt-verify for large changes, when the host can spawn subagents. Send the prompt below, then relay its result to the user in a few lines.
 - **If it returns a question,** ask the user, then start a new subagent with the answer added to the prompt.
 - **Without subagents,** say in one line at the handoff into mt-build that the docs hold everything, so the user can start a new session and run mt-build there. Then carry on in this session unless they'd rather do that.
 

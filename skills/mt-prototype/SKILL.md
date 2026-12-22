@@ -40,7 +40,6 @@ If both are risky, do the prototype first: a mockup of something that can't be b
 
 ## Operating Rules
 
-- At the start of interactive runs, advise the user: "The best way to interact with this skill is to use voice mode to dictate your feedback."
 - **Auto mode.** When `molten-docs/loop/<slug>/auto.md` has `status: running` (see **mt-auto**), follow `mt-auto/references/auto-mode.md` and take only the prototype path: a feasibility question can be answered without a person, an experience can't. If the risk is UX, skip the mockup and record that as an assumption for the spec. Where the workflow says to show the user, record what you ran and what you saw.
 - Confirm what you are building and what "done" looks like before writing code.
 - Use the cheapest medium that works. No auth, no real credentials, no polish beyond what the question needs.

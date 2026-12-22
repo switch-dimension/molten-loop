@@ -92,10 +92,10 @@ To switch it off, say "stop auto mode" (or set `status: stopped`). The docs are 
 The size in `auto.md` decides which rows apply: steps the size leaves out are skipped by design, never by chance (`mt-discovery/references/sizes.md`).
 
 - **small:** **mt-build** (one-line plan and self-check) → **mt-review** with one reviewer if `risk: high` → **mt-ship**. No discovery, spec, plan or verify step, and no docs besides `auto.md`; log each result there.
-- **medium:** skip **mt-discovery** (the kickoff did its work and the brief is in `auto.md`) and **mt-plan**. **mt-spec** writes the combined medium spec; read the spec's `status` where the table says plan.
+- **medium:** skip **mt-discovery** (the kickoff did its work and the brief is in `auto.md`) and **mt-plan**. **mt-spec** writes the combined medium spec; read the spec's `status` where the table says plan. There is no **mt-verify** step: **mt-build** proves the criteria into the spec's Evidence table, and a spec with `status: done` goes to **mt-review**. A failed criterion there is a loop-back to **mt-build**.
 - **large:** every row.
 
-Take the first row that matches. Rows marked loop-back add one to `loop_backs` in `auto.md`. After any loop-back **mt-build**, run **mt-verify** next, then follow the table again.
+Take the first row that matches. Rows marked loop-back add one to `loop_backs` in `auto.md`. After any loop-back **mt-build** on a large change, run **mt-verify** next, then follow the table again.
 
 | State of `molten-docs/loop/<slug>/` | Next |
 | --- | --- |
@@ -104,7 +104,7 @@ Take the first row that matches. Rows marked loop-back add one to `loop_backs` i
 | No `03-spec.md`, or spec `draft` | **mt-spec** |
 | Large, no `04-plan.md`, or plan `draft` | **mt-plan**, then stop if `stop_after: mt-plan` |
 | Plan `approved` or `in-progress` | **mt-build** |
-| Plan `done`, no `05-verify.md` | **mt-verify** |
+| Large, plan `done`, no `05-verify.md` | **mt-verify** |
 | Verify `fail`, or `partial` for any reason other than the environment | **mt-build** to fix (loop-back) |
 | Verify `pass`, or `partial` only because of the environment (credentials, browser) | **mt-review** |
 | Review `request-changes` | **mt-build** for the blockers (loop-back) |

@@ -25,7 +25,6 @@ Define **what** will be built and how we'll know it works — before any code. T
 
 ## Operating Rules
 
-- At the start of interactive runs, advise the user: "The best way to interact with this skill is to use voice mode to dictate your feedback."
 - **Auto mode.** When `molten-docs/loop/<slug>/auto.md` has `status: running` (see **mt-auto**), follow `mt-auto/references/auto-mode.md`: record assumptions instead of confirming them, review the gaps yourself, and set `status: approved` with `approved_by: auto`. A gap you can't close without changing the brief's scope is a hard stop.
 - Describe behaviour, not implementation. For large, leave file-level and task-level decisions to **mt-plan**. For medium, add a flat task list at the end, one line per task with the criteria it covers.
 - **Leave out what has nothing to say.** Drop any template section that would be empty, and don't restate what discovery already settled in chat beyond the rules and their worked examples.

@@ -1,6 +1,6 @@
 ---
 name: mt-build
-description: "Molten Loop — Agent Development Loop step 4. Implements an approved plan one slice at a time with red-green-refactor on a feature branch, committing each green task and updating the task source (tracker or plan). Use to build, implement or start coding a planned feature. Not without a plan, or for spikes (use mt-prototype)."
+description: "Molten Loop — Agent Development Loop step 4. Builds the agreed tasks on a feature branch with tests, then proves each acceptance criterion against the real app. Updates the task source (spec, plan or tracker). Use to build, implement or start coding. Not for spikes (use mt-prototype)."
 metadata:
   author: switch-dimension
   version: "0.7.0"
@@ -13,85 +13,76 @@ metadata:
 
 # Build
 
-Turn the plan into working, tested code — one small slice at a time. The loop is simple: write a failing test, make it pass, clean up, save progress, move on.
+Turn what was agreed into working, tested code, then prove it does what was agreed.
 
-**Input path:** `molten-docs/loop/<slug>/04-plan.md` (status `approved`) from **mt-plan**, and the spec it points to. Also `molten-docs/config.md`, which decides the task source (see `mt-plan/references/trackers.md` → Task source). When the tracker is the task source, the plan only links to issues: read each task's issue for its files, ACs, done-condition, and verify step. If there is no approved plan, recommend **mt-plan** first.
+You already know how to write code and tests. This skill adds what's easy to skip: working on a branch, keeping to what was agreed, never bending a test to get green, and showing evidence instead of saying "done".
 
-**By size** (`mt-discovery/references/sizes.md`):
-- **Small:** no docs. Give a one-line plan in chat, build it test-first, then run the **self-check** below, and carry on to **mt-ship**.
-- **Medium:** the tasks are in `03-spec.md` under Tasks, and there is no plan. Tick them there and set the spec's `status` (`in-progress`, then `done`) where this skill says the plan's.
-- **Large:** the plan, as below.
+**Input, by size** (`mt-discovery/references/sizes.md`):
 
-**Output:** working code, tests, small commits, and task status updated in the task source: issues started and finished in the tracker, or checkboxes ticked in the plan when there is no tracker. Never both. No separate doc.
+- **Small:** nothing written. Give a one-line plan in chat and build it.
+- **Medium:** `molten-docs/loop/<slug>/03-spec.md`, status `approved`. The tasks are under Tasks.
+- **Large:** `molten-docs/loop/<slug>/04-plan.md`, status `approved`, and the spec it points to. With a tracker as the task source, the plan links to issues: read each issue for the task's details (see `mt-plan/references/trackers.md` → Task source).
 
-**Next skill:** **mt-verify** for medium and large; **mt-ship** for small, after the self-check.
+**Output:** working code and tests on a feature branch, task status updated in the task source, and for medium an Evidence table in the spec. No separate doc.
 
-**Self-check (small changes).** Run the full suite, lint and type-check. Read your own diff once as a reviewer would: does it do what was agreed, for every group the rule applies to, and nothing else? Report the result in chat in two or three lines. With `risk: high`, also run **mt-review** with one reviewer before **mt-ship**.
+**Next skill:** small → **mt-ship**, after the self-check. Medium → **mt-review**, after Prove it. Large → **mt-verify**.
 
-## Operating Rules
+## Rules
 
-- At the start of interactive runs, advise the user: "The best way to interact with this skill is to use voice mode to dictate your feedback."
-- **Auto mode.** When `molten-docs/loop/<slug>/auto.md` has `status: running` (see **mt-auto**), follow `mt-auto/references/auto-mode.md`: commit each green task on the feature branch (auto mode counts as asking for commits), work one task at a time without parallel worktrees, and at each checkpoint run the full suite and log the result in `auto.md` instead of pausing. A task still red after `max_fix_attempts` tries, or a plan or spec that's wrong in a way that changes an acceptance criterion, is a hard stop.
-- **Work on a feature branch.** Before the first task, check the current branch. If it is the default branch (`main`, `master`, or the repo's default), create `feat/<slug>`, including the issue key when there is a tracker (e.g. `feat/ENG-123-checkout`) so Linear and Jira link it. Tell the user the branch name. Never build directly on the default branch.
-- **Branch the database only when the plan says to.** Read Dependencies & setup in the plan. If it says a database branch is required, create one with the project's own tool before the first migration, name it after the feature branch, and point this checkout's env at it. Tell the user the database branch name. Never commit the connection string. If the plan says no, use the existing dev database and do not create one. If the plan forgot to decide and this task changes schema, stop and ask.
-- **One task at a time.** Pick the next unchecked task whose dependencies are done, lowest wave first. Do not start a second task until the first is green and committed.
-- **Respect parallel work.** Other agents or people may be working the same plan. With a tracker, re-read issue status before picking a task and skip any task that is already in progress or done; claim yours (start + assign) before writing code. Without a tracker, ask the user which task to take if several are ready in the same wave and others may be working.
-- **Tests first, where tests make sense.** For logic, APIs, and data handling: write a failing test, watch it fail for the right reason, write the minimum code to pass, then refactor with the tests green. For pure visual or config work where a test is not practical, state the verification you will use instead (screenshot, command output) and do it.
-- **Bug fixes start with a reproducing test.** If it does not fail first, you have not found the bug.
-- **Test behaviour, not implementation.** Assert what the spec's acceptance criteria say through public interfaces; avoid mocking what you can run for real. Prefer a few clear tests over clever shared helpers.
-- **Keep the app runnable.** Every commit leaves tests passing and the app starting. Never leave a broken state to "fix next task".
-- **Stay in scope.** Do only what the current task says. Record unrelated problems in the task source rather than fixing them. With the tracker as source, create a new issue under the parent with the `molten` label and tell the user. With the plan as source, add it to the plan's "Noticed" list. If the plan or spec turns out to be wrong, stop, tell the user, and update the document before continuing.
-- **Comments give the reason, not a reference.** Don't put planning IDs (AC-3, FR-4, task 1.2) in code comments, test names or commit messages' first lines. Someone reading the code later has no spec; write why the code does what it does.
-- **Follow existing patterns.** Read the neighbouring code and match its conventions, naming, and structure before writing new code. Do not add dependencies that the plan did not approve.
-- **Check the docs, don't guess.** For framework or library behaviour you are not certain of, consult the official documentation for the installed version instead of relying on memory.
-- **Stop the line.** If a test fails unexpectedly, stop adding features, find the cause, fix it, then continue. Never skip, delete, or weaken a test to get green.
-- **One task source.** Read `molten-docs/config.md` and update status only in the task source (see `mt-plan/references/trackers.md` → Task source):
-  - **Tracker** (`tracker_sync: true`): use the operations config lists. **Start** the issue when you begin a task, **finish** it (with the commit or PR link and verify result) when the task is green and committed, and reference the issue key in commit messages. Never tick, annotate, or add task details to the plan.
-  - **Plan** (no tracker, or `tracker_sync: false`): tick the plan's checkboxes, and don't create or update task issues.
-  - If the tracker is unreachable, keep going, list the pending status updates in your summary to the user, and push them once it's back. Don't park them in the plan.
-  - Never create, close, or edit issues outside the current feature's parent.
-- Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`). If the answer wouldn't change what a user sees, pays or can do, don't ask: decide, note it in this step's doc, and move on. Still ask about anything hard to undo, such as a data migration, a public API or deleting data.
-- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request. For medium and large changes, run **mt-build** and **mt-verify** in a fresh context (see `mt-discovery/references/sizes.md` → Fresh context).
+- **Auto mode.** When `molten-docs/loop/<slug>/auto.md` has `status: running` (see **mt-auto**), follow `mt-auto/references/auto-mode.md`: commit each green task on the feature branch, work one task at a time without parallel worktrees, and log results in `auto.md` instead of pausing. A task still red after `max_fix_attempts` tries, or a spec or plan that's wrong in a way that changes an acceptance criterion, is a hard stop.
+- **Never build on the default branch.** If you're on it, create `feat/<slug>` (with the issue key when there's a tracker) and tell the user the name.
+- **Commit only if the user has asked for commits in this project.** Otherwise leave each finished task staged and say so.
+- **Never skip, delete or weaken a test to get green.** If a test fails unexpectedly, stop and find the cause.
+- **Cover every group.** Where a rule applies differently to different kinds of people, products or moments, test each one the spec lists, not only the common case.
+- **A bug fix starts with a test that fails.** If it doesn't fail first, you haven't found the bug.
+- **Keep to what was agreed.** Don't fix unrelated things: note them (the plan's Noticed list, or a new issue under the tracker parent). Don't add a dependency that wasn't agreed. If the spec or plan turns out to be wrong, stop, tell the user, and fix the document first.
+- **Comments give the reason, not a reference.** No planning IDs (AC-3, FR-4, task 1.2) in code comments or test names. Someone reading the code later has no spec.
+- **One task source.** Update task status in one place only: the spec's Tasks (medium), the plan's checkboxes (large, no tracker), or the tracker's issues (start, then finish with the commit link). Never two. If the tracker is unreachable, carry on and list the pending updates in your summary.
+- **Database branch only when the plan says so** (large). Create it before the first migration, name it after the feature branch, and never commit the connection string. If the plan didn't decide and the task changes schema, stop and ask.
+- **Several agents on one wave?** Read [references/parallel.md](references/parallel.md). A single agent working down the list doesn't need it.
+- Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`). If the answer wouldn't change what a user sees, pays or can do, don't ask: decide, note it, and move on. Still ask about anything hard to undo, such as a data migration, a public API or deleting data.
+- **Carry on.** When this step is done, say in one line which step comes next and start it. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request. For medium and large changes, run this skill in a fresh context (see `mt-discovery/references/sizes.md` → Fresh context).
 
-## The loop
+## Workflow
 
-For each task in the plan:
+For each task, in order (with a tracker: lowest wave first, skipping tasks someone else has claimed):
 
-1. **Pick and claim** — choose the next ready task (dependencies done, lowest wave, not claimed), reading status from the task source. With a tracker, **start** its issue and read its body for the task details.
-2. **Read** the task, the acceptance criteria it covers, and the files it names.
-3. **Red** — write the smallest failing test that expresses the done-condition. Run it; confirm it fails for the expected reason.
-4. **Green** — write the minimum code to pass. Run the test, then the wider suite.
-5. **Refactor** — remove duplication and improve names while everything stays green. Do not change behaviour here.
-6. **Check** — run the task's `verify` step from the plan (tests, lint, type-check, build, or a manual check).
-7. **Save** — mark the task done in the task source (with a tracker, **finish** the issue as below; without one, tick the plan checkbox) and make one small commit with a message that says what and why, including the issue key if there is one. Only commit if the user has asked for commits in this project; otherwise leave changes staged and say so. With a tracker, **finish** the issue with the commit (or "staged, not committed") and the verify result.
-8. **Checkpoint** — at the end of each phase, run the full suite and give a one-line progress update. If it's green and nothing needs a decision, carry straight on to the next phase. Pause only when something does: a red suite you can't fix within the task, or a plan or spec that turns out to be wrong. With a tracker, post the checkpoint summary as a comment on the parent issue.
+1. **Build it**, test first where a test makes sense. For visual or config work, say what you'll check instead and check it.
+2. **Run** the task's own verify step and the wider suite.
+3. **Save.** Mark the task done in the task source and commit (or stage).
 
-## Running a wave in parallel
+At the end of each phase, run the full suite and give a one-line update. If it's green, carry straight on. Pause only for a decision: a failure you can't fix within the task, or a spec or plan that's wrong.
 
-Optional. A single agent working down the plan does not need any of this: stay on the feature branch. Use it only when several agents or people take tasks from the same wave at once.
+## Prove it (medium)
 
-- **One worktree per task.** Each parallel task gets its own git worktree and task branch, cut from the feature branch (e.g. `feat/<slug>--1.2`). If the agent host already creates worktrees per session (Claude Code, Codex, Orca, Conductor and others do), use what it provides instead of running `git worktree` yourself.
-- **Set each worktree up to run.** Install dependencies, copy any `.env` files the app needs (never commit them), and use a different port if a dev server is needed, so worktrees do not clash.
-- **Give writers their own database.** A worktree that runs migrations or writes data gets its own database branch, or its own local database file, with the URL only in that worktree's `.env`. Worktrees that only read can share the feature's database branch.
-- **Merge back when green.** When a task is green and committed, merge its task branch into the feature branch, re-run the suite on the feature branch, then remove the worktree. Tasks in the same wave touch different files, so merges should be clean; a conflict means the plan's waves were wrong. Stop and tell the user.
-- **Who records status.** Each worktree has its own copy of `molten-docs/`.
-  - With the tracker as task source, each agent updates its own issue, and nobody edits task status in the plan.
-  - With the plan as task source, only the main session (on the feature branch) ticks the plan, after each task branch merges back; agents in worktrees don't edit the plan file.
-- **Checkpoints still gate the merge.** Do not start the next wave across a checkpoint until every task branch in the current phase has merged and the full suite passes on the feature branch.
+When every task is done, before handing to review:
+
+1. Run the full suite, lint, type-check and build.
+2. For anything a user can see or call, run the real thing (browser, CLI or API) and walk each acceptance criterion, including one failure case per rule. Passing unit tests are necessary, not sufficient.
+3. Add an Evidence table to the end of `03-spec.md` and set its `status: done`:
+
+```markdown
+## Evidence
+| AC | Result | Evidence |
+| --- | --- | --- |
+| AC-1 | pass / fail / not verified | test name, command output or what you saw |
+```
+
+Never mark `pass` from reading code. If something can't be checked (no credentials, no browser), write `not verified` and why. If a criterion fails and the fix is in scope, fix it and re-run; otherwise stop and tell the user.
+
+## Self-check (small)
+
+Run the full suite, lint and type-check. Read your own diff once as a reviewer would: does it do what was agreed, for every group the rule applies to, and nothing else? Report in two or three lines in chat. With `risk: high`, run **mt-review** with one reviewer before **mt-ship**.
 
 ## Done checklist
 
-- [ ] Every task is done in the task source (issue finished, or plan checkbox ticked) and its verify step passed
-- [ ] Tests exist for each acceptance criterion the plan assigned to the task
-- [ ] Full suite, lint, type-check, and build pass
-- [ ] No unrelated changes mixed in; "Noticed" items recorded in the task source (new issues under the parent, or the plan's Noticed list)
-- [ ] All work is on the feature branch; any task branches merged back and their worktrees removed
-- [ ] A database branch exists only if the plan required one; connection strings stayed out of git
-- [ ] Plan `status` updated (`in-progress` while building, `done` when all tasks complete); for medium, the spec's `status`
-- [ ] No planning IDs in code comments or test names
-- [ ] Small: self-check run and reported in chat
-- [ ] With a tracker: every finished task's issue is done with a commit link; no pending status updates left unpushed; the plan holds no task status
+- [ ] On a feature branch; every task done in the one task source
+- [ ] Full suite, lint, type-check and build pass; no test skipped or weakened
+- [ ] Medium: Evidence table in the spec, each criterion checked against the real thing or marked `not verified` with the reason; spec `status: done`
+- [ ] Small: self-check reported in chat
+- [ ] Large: plan `status: done`; database branch only if the plan required one
+- [ ] No planning IDs in code; nothing unrelated mixed in
 
 ## Extending
 
-Common additions: a UI/frontend variant (component, accessibility, and responsive checks), an API-design pass before coding endpoints, a fresh-context "doubt" review of risky decisions mid-build, or an orchestrator that starts one agent per task in the current wave.
+Common additions: a UI variant (component, accessibility and responsive checks), an API-design pass before coding endpoints, or an orchestrator that starts one agent per task in the current wave.

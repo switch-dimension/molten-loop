@@ -26,7 +26,7 @@ Every skill writes its output as Markdown under `molten-docs/`, so each step bui
 | Discipline | Skills | You end up with |
 | --- | --- | --- |
 | **Product Engineering** (once per product) | mt-validate → mt-brand → mt-design → mt-landing | A validated idea and a landing page to test it |
-| **Software Engineering** (once per feature) | mt-discovery → mt-spec → mt-plan → mt-build → mt-verify → mt-review → mt-ship, plus optional mt-prototype and mt-auto (auto mode) | A reviewed, secret-scanned pull request with evidence for every acceptance criterion |
+| **Software Engineering** (once per feature) | mt-discovery → mt-spec → mt-build → mt-review → mt-ship, plus mt-plan and mt-verify for large changes, and optional mt-prototype and mt-auto (auto mode) | A reviewed, secret-scanned pull request with evidence for every acceptance criterion |
 | **Utility skills** | mt-guide, mt-ask, mt-search, mt-skill-manage | Routing, discussion, research and skill management. Start with **mt-guide** if you're unsure which skill to use |
 
 You don't need both. Testing an idea? Use Product Engineering on its own. Working in an existing codebase? Run Software Engineering once per feature.
@@ -49,36 +49,50 @@ Add a waitlist or a paid pre-order and you get the only feedback that counts: wi
 
 ## Software Engineering
 
-Your coding agent is the production line. The Agent Development Loop takes one feature from a vague request to a pull request you can trust, the same way every time. Run the steps in order. The early steps pick up `brand.md` and `design.md` when they exist, so what you build matches what you tested.
+Today's models can already plan, code and test. The Agent Development Loop adds the three things they don't do unprompted:
+
+- **It finds what you didn't say.** mt-discovery asks before any code is written, and checks each rule against the kinds of customer, product and moment it could differ for.
+- **It gets a second pair of eyes.** mt-review has the change read by reviewers who didn't write it, and only reports what it can show in the code.
+- **It won't ship anything unsafe.** mt-ship scans for secrets, re-runs the checks, and never merges.
+
+Everything else scales with the change. mt-discovery sizes each one, and the size decides the steps:
+
+| Size | For | Steps | You approve |
+| --- | --- | --- | --- |
+| **Small** | A value, wording, one rule, a fix in one place | A few questions in chat → mt-build → mt-ship. No docs | The PR |
+| **Medium** (default) | One feature in one area | mt-discovery → mt-spec (one short file) → mt-build, which also proves it → mt-review → mt-ship | The rules, then the PR |
+| **Large** | Several areas, a data migration, new infrastructure | Every step below | Spec, plan, then the PR |
+
+Changes that touch money, login or personal data get a deeper review, not more documents. Steps start the next one themselves, so you aren't typing commands or approving each stage. The early steps pick up `brand.md` and `design.md` when they exist, so what you build matches what you tested.
 
 | Step | Skill | What it does for you |
 | --- | --- | --- |
-| 1 | **mt-discovery** | Interviews you before any code is written: goals, users, constraints, codebase context and the riskiest unknown. Writes `01-discovery.md`. |
+| 1 | **mt-discovery** | Interviews you before any code is written and sizes the change. Checks every rule against the groups it could differ for, and plays them back as worked examples. Writes `01-discovery.md` for large changes. |
 | optional | **mt-prototype** | See or test the feature before you spec it. Mainly a clickable UX mockup with mocked data and a fake API, either throwaway or as real pages in your app. When the risk is technical, it builds a time-boxed prototype that answers one feasibility question instead. Writes `02-prototype.md`. |
-| 2 | **mt-spec** | Turns discovery (and any prototype or mockup learnings) into a testable spec with acceptance criteria, data shape, edge cases and non-goals. Writes `03-spec.md`. |
-| 3 | **mt-plan** | Breaks the spec into ordered vertical-slice tasks with checkpoints, grouped into parallel waves so several agents or people can work at once. Says whether the feature needs a database branch. Writes `04-plan.md`. |
-| 4 | **mt-build** | Implements the plan one slice at a time on a feature branch with a lightweight red-green-refactor loop, keeping the app runnable. Creates a database branch only when the plan requires one, and gives parallel agents their own worktrees. |
-| 5 | **mt-verify** | Checks every acceptance criterion against evidence (tests, the real app) and debugs failures from root cause. Writes `05-verify.md`. |
-| 6 | **mt-review** | Reviews the change with two fresh-context reviewers, Spec and Quality (correctness, readability, architecture, security, performance), and checks each finding against the code. Optional second opinion from another model. Writes `06-review.md`. |
-| 7 | **mt-ship** | Re-runs build, tests, lint and type-check, scans the branch for secrets with gitleaks, audits dependencies, tidies commits, updates docs and changelog, writes the PR with evidence and a "merge danger" call, and watches CI and the preview deploy. It never merges. Writes `07-ship.md`. |
+| 2 | **mt-spec** | Turns discovery into a testable spec. For a medium change that's one short file: rules with worked examples, acceptance criteria and the task list. Large changes get the full spec. Writes `03-spec.md`. |
+| large only | **mt-plan** | Breaks the spec into ordered vertical-slice tasks with checkpoints, grouped into parallel waves so several agents or people can work at once. Says whether the feature needs a database branch. Writes `04-plan.md`. |
+| 3 | **mt-build** | Builds the tasks on a feature branch with tests, in a fresh context. For a medium change it then proves each acceptance criterion against the real app and records the evidence. Never weakens a test to get green. |
+| large only | **mt-verify** | A separate proof step: checks every acceptance criterion against evidence (tests, the real app). Also the debugger when something is broken. Writes `05-verify.md`. |
+| 4 | **mt-review** | Has the change reviewed by fresh-context reviewers who didn't write it, and checks each finding against the code. One full review, then one re-check of the fixes. Depth follows size and risk, with an optional second opinion from another model. Writes `06-review.md`. |
+| 5 | **mt-ship** | Re-runs build, tests, lint and type-check, scans the branch for secrets with gitleaks, audits dependencies, tidies commits, updates docs and changelog, writes the PR with evidence and a "merge danger" call, and watches CI and the preview deploy. It never merges. Writes `07-ship.md`. |
 | auto mode | **mt-auto** | Runs the rest of the loop unattended, from a brief or from wherever the feature is, up to an open PR. Logs every decision it made for you in `auto.md` and pauses only for what it must not decide. See [Auto mode](#auto-mode). |
 
 Each run of the loop, whether it's a feature, a fix or a refactor, gets one folder, with its docs numbered in loop order:
 
 ```
 molten-docs/loop/invite-members/
-  01-discovery.md
+  01-discovery.md    # large only
   02-prototype.md    # only if you ran mt-prototype
   03-spec.md
-  04-plan.md
-  05-verify.md
+  04-plan.md         # large only
+  05-verify.md       # large only
   06-review.md
   07-ship.md
   08-retro.md
   auto.md            # only if you ran mt-auto
 ```
 
-Skip mt-prototype if the shape and feasibility are already clear. Already have a spec? Put it in `molten-docs/loop/<slug>/03-spec.md` and start at **mt-plan**.
+Skip mt-prototype if the shape and feasibility are already clear. Already have a spec? Put it in `molten-docs/loop/<slug>/03-spec.md` and start at **mt-plan** for a large change, or add a task list to it and start at **mt-build**.
 
 ### Auto mode
 

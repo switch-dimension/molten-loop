@@ -29,7 +29,6 @@ Define **how** the spec gets built, in small steps an agent can execute and veri
 
 ## Operating Rules
 
-- At the start of interactive runs, advise the user: "The best way to interact with this skill is to use voice mode to dictate your feedback."
 - **Auto mode.** When `molten-docs/loop/<slug>/auto.md` has `status: running` (see **mt-auto**), follow `mt-auto/references/auto-mode.md`: review the plan against the done checklist yourself, set `status: approved` with `approved_by: auto`, and create tracker issues only when `molten-docs/config.md` already has `tracker_sync: true`. Without `config.md`, use the plan as the task source and don't create the file.
 - Read the codebase before planning. Name real files, modules, and patterns — not hypothetical ones.
 - Plan in **read-only mode**: no edits to application code while planning.

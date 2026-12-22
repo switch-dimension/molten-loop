@@ -46,7 +46,9 @@ Per-skill versions in skill front matter (independent of repo tags):
 ### Added
 
 - **Sizes: small, medium and large.** mt-discovery picks a size and a risk level, and every step reads them. A **small** change (a value, wording, one rule, a fix in one place) runs discovery in chat, mt-build with a self-check and mt-ship, and writes no docs. A **medium** feature skips mt-plan and writes one short `03-spec.md` with the rules, worked examples, criteria and tasks, so it needs two approvals: the rules, then the PR. A **large** change runs the full loop as before. `risk: high` (money, login, personal data, migrations) deepens the review instead of adding documents. Features started before sizes keep running the full loop. See `skills/mt-discovery/references/sizes.md`.
-- **Shorter docs.** Every template leaves out sections with nothing to say, and mt-verify's report for a medium feature is one table.
+- **Medium is the default, and it has no verify step.** mt-build proves each acceptance criterion against the real app and adds an Evidence table to the spec. mt-verify is now for large changes and for debugging.
+- **Shorter docs.** Every template leaves out sections with nothing to say.
+- **Leaner skills.** mt-build and mt-verify are about half their old length: rules a capable model follows anyway are gone, and the rules for several agents on one wave moved to `mt-build/references/parallel.md`. The voice-mode tip now appears only in the interview skills.
 - **Fresh context for build and verify.** For medium and large changes, mt-build and mt-verify run in a fresh subagent that reads the docs, not the whole conversation, and returns a short result. Without subagents, the handoff says it's safe to start a new session.
 - **Reasons in code, not references.** mt-build keeps planning IDs such as AC-3 out of code comments and test names.
 

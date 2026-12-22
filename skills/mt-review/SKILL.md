@@ -17,17 +17,16 @@ The last gate before merge. The question is not "is this perfect?" but "does thi
 
 The session that built the code shares its blind spots, so the review is done by reviewers who did not write it: fresh-context subagents, each with one job. This session then acts as the lead: it checks their findings against the code and decides what matters.
 
-**Input paths:** the diff (current branch vs. its base, or a PR), `molten-docs/loop/<slug>/03-spec.md`, `molten-docs/loop/<slug>/04-plan.md`, and `molten-docs/loop/<slug>/05-verify.md` when present. If verification has not been run or its verdict is `fail`, recommend **mt-verify** first, except for a small change, which has no verify step and no docs: take the intent and the size from the chat.
+**Input paths:** the diff (current branch vs. its base, or a PR), `molten-docs/loop/<slug>/03-spec.md`, `molten-docs/loop/<slug>/04-plan.md`, and the proof for its size: `molten-docs/loop/<slug>/05-verify.md` for large, the Evidence table at the end of the spec for medium. If a large change has no verify report or its verdict is `fail`, recommend **mt-verify** first; if a medium spec has no Evidence table, send it back to **mt-build** to prove it. A small change has no docs: take the intent and the size from the chat.
 
 **Output path (canonical):** `molten-docs/loop/<slug>/06-review.md`. Create the folder if it does not exist.
 
-**Next skill:** **mt-ship** when the recommendation is approve or approve with suggestions; **mt-build** (then **mt-verify** on what the fixes touch) when changes are requested, and then this skill once more as a **re-check**.
+**Next skill:** **mt-ship** when the recommendation is approve or approve with suggestions; **mt-build** when changes are requested (it re-proves what the fixes touch; for large, **mt-verify** does), and then this skill once more as a **re-check**.
 
 **One full review per feature.** The first run is a full review. After fixes, run a re-check (below), not another full review. After the re-check, stop: if a blocker is still open, tell the user and let them decide.
 
 ## Operating Rules
 
-- At the start of interactive runs, advise the user: "The best way to interact with this skill is to use voice mode to dictate your feedback."
 - **Auto mode.** When `molten-docs/loop/<slug>/auto.md` has `status: running` (see **mt-auto**), follow `mt-auto/references/auto-mode.md`: take the intent from the spec's summary and goals instead of asking, run the second opinion for risky changes whenever a second-opinion CLI works (record `skipped` with the reason otherwise), and add each blocker to the task source without asking. A blocker still open after the re-check is a hard stop.
 - **Reviewers did not write the code.** Run the Spec and Quality reviews as fresh-context subagents, in parallel, read-only. If the host cannot spawn subagents, run each brief in turn in this session and mark the review **single-context** in the report, so the reader knows it is weaker.
 - **Keep the two axes apart.** Code can follow every standard and build the wrong thing, or build exactly the right thing badly. Report Spec and Quality separately and give each its own verdict, so one cannot hide the other.

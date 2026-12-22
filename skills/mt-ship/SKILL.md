@@ -19,7 +19,7 @@ Get an approved change into a clean, safe, well-explained pull request, then lea
 
 **By size** (`mt-discovery/references/sizes.md`):
 - **Small:** there is no spec, plan, verify or review doc. Ready means mt-build's self-check passed (and a one-reviewer **mt-review** approved, for `risk: high`). Run Tidy, Gates and the Pull request as usual, take the PR summary from the chat, write no ship report or retro, and report the gates in chat.
-- **Medium:** there is no plan; the tasks are in `03-spec.md`, and its `status` stands in for the plan's. Keep the retro to the three most useful points.
+- **Medium:** there is no plan or verify report. The tasks and the Evidence table are in `03-spec.md`, and its `status` stands in for the plan's. Ready means every criterion in the Evidence table is `pass`, or `not verified` with a reason you list in the PR. Keep the retro to the three most useful points.
 - **Large:** everything below.
 
 **Output paths (canonical):**
@@ -32,7 +32,6 @@ Get an approved change into a clean, safe, well-explained pull request, then lea
 
 ## Operating Rules
 
-- At the start of interactive runs, advise the user: "The best way to interact with this skill is to use voice mode to dictate your feedback."
 - **Auto mode.** When `molten-docs/loop/<slug>/auto.md` has `status: running` (see **mt-auto**), follow `mt-auto/references/auto-mode.md`:
   - Push and open the PR only when `auto.md` has `push: true`.
   - Leave the commit history as it is. Don't offer to squash, delete branches, create a changelog or bump the version; note what you would have offered in the ship report.
@@ -124,7 +123,7 @@ Run it for medium and large changes (not small), and keep it short. Follow [refe
 <one or two sentences from the spec's objective, then the smallest view that makes the change clear: a short diagram, call tree, or before/after sketch>
 
 ## Evidence
-- Acceptance criteria: <n> of <n> pass — see molten-docs/loop/<slug>/05-verify.md
+- Acceptance criteria: <n> of <n> pass — see molten-docs/loop/<slug>/05-verify.md (medium: the Evidence table in 03-spec.md)
 - **Before:** <screenshot, output, or failing test>
 - **After:** <screenshot, output, or passing test>
 - Gates: build ✓ · tests ✓ · lint ✓ · types ✓ · secrets ✓ · deps ✓ · preview ✓
