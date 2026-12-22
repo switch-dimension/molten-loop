@@ -35,7 +35,7 @@ Define **what** will be built and how we'll know it works — before any code. T
 - Keep open questions visible — do not silently resolve them with guesses.
 - Keep the spec a living document: if scope changes during later steps, update the spec first.
 - Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`). If the answer wouldn't change what a user sees, pays or can do, don't ask: decide, note it in this step's doc, and move on. Still ask about anything hard to undo, such as a data migration, a public API or deleting data.
-- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request.
+- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request. For medium and large changes, run **mt-build** and **mt-verify** in a fresh context (see `mt-discovery/references/sizes.md` → Fresh context).
 - Do not write application code while this skill is active.
 
 ## Workflow

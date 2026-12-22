@@ -40,6 +40,25 @@ Skipping a step that the size leaves out is the process, not a shortcut. Skippin
 - **small**: in chat only, since nothing is written. In auto mode, in `auto.md`.
 - **No `size` field** (a feature started before sizes existed): treat it as **large**.
 
+## Fresh context
+
+Long sessions get expensive: each turn re-reads the whole conversation. The docs carry the state, so the steps that don't need the user can start clean. This applies to **medium** and **large** changes; a small change stays in one session.
+
+- **In the main session:** mt-discovery, mt-prototype, mt-spec and mt-plan, which talk to the user, and mt-review, which spawns its own reviewers and only needs the docs and the diff.
+- **In a fresh subagent:** mt-build and mt-verify, when the host can spawn subagents. Send the prompt below, then relay its result to the user in a few lines.
+- **If it returns a question,** ask the user, then start a new subagent with the answer added to the prompt.
+- **Without subagents,** say in one line at the handoff into mt-build that the docs hold everything, so the user can start a new session and run mt-build there. Then carry on in this session unless they'd rather do that.
+
+```text
+Run the <skill> skill for the feature in molten-docs/loop/<slug>/.
+Load and follow <skill>'s SKILL.md. The docs in that folder hold everything agreed so far.
+You can't ask the user anything. If something needs a decision only they can make,
+stop and return the question, with lettered options and your recommendation.
+<answers to earlier questions, if any>
+When done, reply in five lines or fewer: what you did, the doc or tasks you updated,
+its status or verdict, and anything the user needs to know.
+```
+
 ## Change of size
 
 If a step finds the change is bigger than its size (a small fix that needs a migration, a medium feature that spreads across several areas), stop, tell the user in one line, and move it up a size. Moving up keeps everything already done. A medium feature moving to large gets an `04-plan.md` built from the tasks in its spec.

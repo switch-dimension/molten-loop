@@ -31,7 +31,7 @@ Interview the user until you understand what they actually want. Discovery comes
 - Probe vague answers ("it should be easy", "like Notion") by asking for a concrete example or observable outcome.
 - Separate **facts**, **assumptions**, and **open questions**. Do not silently turn a guess into a fact.
 - Do not propose solutions or write application code while this skill is active. Reflecting back understanding is fine.
-- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request.
+- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request. For medium and large changes, run **mt-build** and **mt-verify** in a fresh context (see `mt-discovery/references/sizes.md` → Fresh context).
 
 ## Workflow
 
