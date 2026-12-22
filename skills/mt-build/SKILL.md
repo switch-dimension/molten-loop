@@ -15,11 +15,18 @@ metadata:
 
 Turn the plan into working, tested code — one small slice at a time. The loop is simple: write a failing test, make it pass, clean up, save progress, move on.
 
-**Input path:** `molten-docs/loop/<slug>/04-plan.md` (status `approved`) from **mt-plan**, and the spec it points to. Also `molten-docs/config.md`, which decides the task source (see `mt-plan/references/trackers.md` → Task source). When the tracker is the task source, the plan only links to issues: read each task's issue for its files, ACs, done-condition, and verify step. If there is no approved plan, recommend **mt-plan** first. For a tiny, obvious change, a one-line plan in chat is enough — say so and proceed.
+**Input path:** `molten-docs/loop/<slug>/04-plan.md` (status `approved`) from **mt-plan**, and the spec it points to. Also `molten-docs/config.md`, which decides the task source (see `mt-plan/references/trackers.md` → Task source). When the tracker is the task source, the plan only links to issues: read each task's issue for its files, ACs, done-condition, and verify step. If there is no approved plan, recommend **mt-plan** first.
+
+**By size** (`mt-discovery/references/sizes.md`):
+- **Small:** no docs. Give a one-line plan in chat, build it test-first, then run the **self-check** below, and carry on to **mt-ship**.
+- **Medium:** the tasks are in `03-spec.md` under Tasks, and there is no plan. Tick them there and set the spec's `status` (`in-progress`, then `done`) where this skill says the plan's.
+- **Large:** the plan, as below.
 
 **Output:** working code, tests, small commits, and task status updated in the task source: issues started and finished in the tracker, or checkboxes ticked in the plan when there is no tracker. Never both. No separate doc.
 
-**Next skill:** **mt-verify**.
+**Next skill:** **mt-verify** for medium and large; **mt-ship** for small, after the self-check.
+
+**Self-check (small changes).** Run the full suite, lint and type-check. Read your own diff once as a reviewer would: does it do what was agreed, for every group the rule applies to, and nothing else? Report the result in chat in two or three lines. With `risk: high`, also run **mt-review** with one reviewer before **mt-ship**.
 
 ## Operating Rules
 
@@ -34,6 +41,7 @@ Turn the plan into working, tested code — one small slice at a time. The loop 
 - **Test behaviour, not implementation.** Assert what the spec's acceptance criteria say through public interfaces; avoid mocking what you can run for real. Prefer a few clear tests over clever shared helpers.
 - **Keep the app runnable.** Every commit leaves tests passing and the app starting. Never leave a broken state to "fix next task".
 - **Stay in scope.** Do only what the current task says. Record unrelated problems in the task source rather than fixing them. With the tracker as source, create a new issue under the parent with the `molten` label and tell the user. With the plan as source, add it to the plan's "Noticed" list. If the plan or spec turns out to be wrong, stop, tell the user, and update the document before continuing.
+- **Comments give the reason, not a reference.** Don't put planning IDs (AC-3, FR-4, task 1.2) in code comments, test names or commit messages' first lines. Someone reading the code later has no spec; write why the code does what it does.
 - **Follow existing patterns.** Read the neighbouring code and match its conventions, naming, and structure before writing new code. Do not add dependencies that the plan did not approve.
 - **Check the docs, don't guess.** For framework or library behaviour you are not certain of, consult the official documentation for the installed version instead of relying on memory.
 - **Stop the line.** If a test fails unexpectedly, stop adding features, find the cause, fix it, then continue. Never skip, delete, or weaken a test to get green.
@@ -79,7 +87,9 @@ Optional. A single agent working down the plan does not need any of this: stay o
 - [ ] No unrelated changes mixed in; "Noticed" items recorded in the task source (new issues under the parent, or the plan's Noticed list)
 - [ ] All work is on the feature branch; any task branches merged back and their worktrees removed
 - [ ] A database branch exists only if the plan required one; connection strings stayed out of git
-- [ ] Plan `status` updated (`in-progress` while building, `done` when all tasks complete)
+- [ ] Plan `status` updated (`in-progress` while building, `done` when all tasks complete); for medium, the spec's `status`
+- [ ] No planning IDs in code comments or test names
+- [ ] Small: self-check run and reported in chat
 - [ ] With a tracker: every finished task's issue is done with a commit link; no pending status updates left unpushed; the plan holds no task status
 
 ## Extending

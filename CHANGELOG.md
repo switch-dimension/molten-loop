@@ -34,7 +34,7 @@ Per-skill versions in skill front matter (independent of repo tags):
 | mt-plan | 0.7.0 |
 | mt-prototype | 0.7.0 |
 | mt-review | 0.8.0 |
-| mt-ship | 0.6.0 |
+| mt-ship | 0.7.0 |
 | mt-search | 1.0.0 |
 | mt-skill-manage | 1.5.0 |
 | mt-spec | 0.6.0 |
@@ -44,6 +44,10 @@ Per-skill versions in skill front matter (independent of repo tags):
 ## [Unreleased]
 
 ### Added
+
+- **Sizes: small, medium and large.** mt-discovery picks a size and a risk level, and every step reads them. A **small** change (a value, wording, one rule, a fix in one place) runs discovery in chat, mt-build with a self-check and mt-ship, and writes no docs. A **medium** feature skips mt-plan and writes one short `03-spec.md` with the rules, worked examples, criteria and tasks, so it needs two approvals: the rules, then the PR. A **large** change runs the full loop as before. `risk: high` (money, login, personal data, migrations) deepens the review instead of adding documents. Features started before sizes keep running the full loop. See `skills/mt-discovery/references/sizes.md`.
+- **Shorter docs.** Every template leaves out sections with nothing to say, and mt-verify's report for a medium feature is one table.
+- **Reasons in code, not references.** mt-build keeps planning IDs such as AC-3 out of code comments and test names.
 
 - **Discovery asks who a rule applies to.** mt-discovery lists the attributes in your code and docs that split people, products, orders or time into groups. For each rule you give it asks whether it's the same for each group, then asks once for any case you'd handle differently. It plays the rules back in chat as worked examples with real numbers, one row per group.
 - **mt-auto asks about open rules at kickoff.** Its one kickoff message now includes a short question, with a recommended answer, for each rule the brief leaves open. A rule about money, eligibility or timing that's still unsettled is a hard stop, not a default.

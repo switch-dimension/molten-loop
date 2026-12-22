@@ -84,6 +84,8 @@ Run in order. For testing an idea with real people before building.
 
 Run in order, once per feature. A user who already has a spec can start at step 3.
 
+**Sizes.** mt-discovery picks a size, and the size decides which steps run (`mt-discovery/references/sizes.md`): **small** is discovery in chat → mt-build → mt-ship with no docs; **medium** skips mt-plan and writes one combined `03-spec.md` with the tasks; **large** runs every step below.
+
 1. **mt-discovery** — interview before code; find the riskiest unknown. → `molten-docs/loop/<slug>/01-discovery.md`
 2. **mt-spec** — testable spec with acceptance criteria. → `molten-docs/loop/<slug>/03-spec.md`
 3. **mt-plan** — vertical-slice tasks with checkpoints. → `molten-docs/loop/<slug>/04-plan.md`
@@ -122,7 +124,9 @@ The spec is the handoff between the two disciplines. The product flow feeds the 
 | `loop/<slug>/01-discovery.md` only | Feature explored | Its `molten_next_skill` (default **mt-spec**) |
 | `loop/<slug>/02-prototype.md`, no spec | Detour done | **mt-spec** |
 | `loop/<slug>/03-spec.md` `status: draft` | Spec unfinished | **mt-spec** to finish and approve |
-| `loop/<slug>/03-spec.md` `status: approved`, no plan | Ready to plan | **mt-plan** |
+| `loop/<slug>/03-spec.md` `size: medium`, `approved` / `in-progress` | Building | **mt-build**, from the next unticked task in the spec |
+| `loop/<slug>/03-spec.md` `size: medium`, `done`, no verify | Built | **mt-verify** |
+| `loop/<slug>/03-spec.md` `status: approved`, no plan (large, or no `size`) | Ready to plan | **mt-plan** |
 | `loop/<slug>/04-plan.md` `draft` | Plan unfinished | **mt-plan** to finish and approve |
 | `loop/<slug>/04-plan.md` `approved` / `in-progress` | Building | **mt-build**, from the next ready task (lowest wave, not claimed). Read status from the task source: issues with a tracker, plan checkboxes without |
 | `loop/<slug>/04-plan.md` `done`, no verify | Built | **mt-verify** |
@@ -160,13 +164,13 @@ Not every job needs the whole loop. Use these when they fit:
 
 | Situation | Route |
 | --- | --- |
-| Tiny, obvious change | **mt-build** with a one-line plan in chat |
+| Small change (a value, wording, one rule, a fix in one place) | **mt-discovery**, which sizes it small, asks a few questions in chat and carries on to **mt-build** → **mt-ship**, with no docs |
 | Something is broken | **mt-verify** (debugs from root cause) → **mt-build** for the fix → **mt-review** |
 | A diff or PR to check | **mt-review** |
 | Approved branch, just needs a PR | **mt-ship** |
 | Spec already written elsewhere | **mt-plan** (point it at that spec) |
 | Turn a spec into tickets or issues | **mt-plan** (creates issues in GitHub, Linear or Jira on approval) |
-| Clear feature, no unknowns | **mt-discovery** → **mt-spec**, skip mt-prototype |
+| Clear feature, no unknowns | **mt-discovery** (usually sizes it medium) → **mt-spec** → **mt-build** |
 | Hand a feature to the agent and come back to a PR | **mt-auto** (from a brief, or after **mt-discovery**) |
 | Existing landing page to improve | **mt-landing** (audit mode) |
 | Only need research | **mt-search** |

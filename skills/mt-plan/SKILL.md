@@ -15,6 +15,8 @@ metadata:
 
 Define **how** the spec gets built, in small steps an agent can execute and verify one at a time. A good plan makes the build boring: every task is obvious, small, and checkable.
 
+**Large changes only.** Small and medium changes skip this step; a medium spec carries its own task list (see `mt-discovery/references/sizes.md`). If the spec says `size: medium` and the user still asks for a plan, move it up to large.
+
 **Input paths:** `molten-docs/loop/<slug>/03-spec.md` from **mt-spec**. If missing or still `draft`, recommend finishing **mt-spec** first; proceed only if the user insists, and note the risk in the plan. Also `molten-docs/config.md` if it exists.
 
 **Output paths (canonical):**
@@ -132,6 +134,7 @@ Database branch: yes | no — <provider, or why not>
 - …
 - **Checkpoint 2:** …
 
+<!-- Leave out Parallel waves, Database branch and tracker lines when the plan doesn't use them. -->
 ## Parallel waves
 | Wave | Tasks | Can start when |
 | --- | --- | --- |

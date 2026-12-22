@@ -3,7 +3,7 @@ name: mt-ship
 description: "Molten Loop — Agent Development Loop step 7. Re-runs build, tests and lint, scans for secrets with gitleaks, tidies the branch, opens a PR with evidence, watches CI and the preview deploy, then runs a short retro. Never merges. Writes `molten-docs/loop/<slug>/07-ship.md`. Use to ship, open a PR or wrap up a feature after review."
 metadata:
   author: switch-dimension
-  version: "0.6.0"
+  version: "0.7.0"
   molten-version: "3.2.0"
   molten-suite: molten-os
   molten-category: dev-loop
@@ -16,6 +16,11 @@ metadata:
 Get an approved change into a clean, safe, well-explained pull request, then learn from how it went. Shipping is a gate, not a formality: if anything is red, stop and send the work back.
 
 **Input paths:** `molten-docs/loop/<slug>/06-review.md` (recommendation `approve` or `approve-with-suggestions`) from **mt-review**, `molten-docs/loop/<slug>/05-verify.md` (verdict `pass`), `molten-docs/loop/<slug>/04-plan.md`, `molten-docs/loop/<slug>/03-spec.md`, and `molten-docs/config.md` if it exists.
+
+**By size** (`mt-discovery/references/sizes.md`):
+- **Small:** there is no spec, plan, verify or review doc. Ready means mt-build's self-check passed (and a one-reviewer **mt-review** approved, for `risk: high`). Run Tidy, Gates and the Pull request as usual, take the PR summary from the chat, write no ship report or retro, and report the gates in chat.
+- **Medium:** there is no plan; the tasks are in `03-spec.md`, and its `status` stands in for the plan's. Keep the retro to the three most useful points.
+- **Large:** everything below.
 
 **Output paths (canonical):**
 
@@ -49,7 +54,7 @@ Get an approved change into a clean, safe, well-explained pull request, then lea
 
 - Review recommendation is `approve` or `approve-with-suggestions`, and any blockers are resolved.
 - Verify verdict is `pass`. If code changed after verify, note it; the gates in step 3 must cover it.
-- Every task is done in the task source (see `mt-plan/references/trackers.md` → Task source). With a tracker, every task issue under the plan's `tracker_parent` is closed. Without one, every plan checkbox is ticked.
+- Every task is done in the task source (see `mt-plan/references/trackers.md` → Task source; for medium, the spec's Tasks). With a tracker, every task issue under the plan's `tracker_parent` is closed. Without one, every plan checkbox is ticked.
 - Work is on a feature branch, not the default branch. If it is on the default branch, stop and offer to move the commits to `feat/<slug>` before going further.
 - If the wave was built in parallel: every task branch has merged into the feature branch. Offer to remove the leftover worktrees (`git worktree list`, then `git worktree remove <path>`) and delete the merged task branches.
 - If the plan required a database branch, confirm one exists for this feature and the app is pointed at it. Offer to delete it after the PR merges, or now if the user says it was only for development. Do not delete it while opening the PR.
@@ -104,13 +109,13 @@ If none of these is possible, run a basic pattern scan of the branch diff for ke
 ### 6. Close out
 
 - With `tracker_sync: true` in `molten-docs/config.md`: comment the PR link on the plan's `tracker_parent`, and make sure the PR closes it on merge (e.g. `Closes #<n>` on GitHub, or the issue key in the PR title or branch for Linear and Jira).
-- Set the plan's `status: done`.
+- Set the plan's `status: done` (medium: the spec's).
 - **Production deploys only:** if this change goes to production on merge, add a short rollout note to the ship report: feature flag (if any), what to watch after deploy, and how to roll back.
 - Write `molten-docs/loop/<slug>/07-ship.md`.
 
 ### 7. Retrospective
 
-Always run it, and keep it short. Follow [references/retro.md](references/retro.md). Write `molten-docs/loop/<slug>/08-retro.md`, present the top suggestions in chat, and apply changes only with the user's approval.
+Run it for medium and large changes (not small), and keep it short. Follow [references/retro.md](references/retro.md). Write `molten-docs/loop/<slug>/08-retro.md`, present the top suggestions in chat, and apply changes only with the user's approval.
 
 ## PR template
 
@@ -134,7 +139,7 @@ Always run it, and keep it short. Follow [references/retro.md](references/retro.
 **Blast radius:** <who or what is affected if this is wrong>
 
 ## Links
-Spec: molten-docs/loop/<slug>/03-spec.md · Plan: molten-docs/loop/<slug>/04-plan.md · Closes <issue>
+Spec: molten-docs/loop/<slug>/03-spec.md · Plan: molten-docs/loop/<slug>/04-plan.md (large only) · Closes <issue>
 ```
 
 ## Ship report template
@@ -165,7 +170,7 @@ pr: <URL> | null
 
 ## Done checklist
 
-- [ ] Review approved, verify passed, plan complete, on a feature branch current with base
+- [ ] Ready for its size: review approved, verify passed and tasks complete (small: self-check passed); on a feature branch current with base
 - [ ] Any task branches merged and worktrees cleaned up
 - [ ] Database branch noted when the plan required one; deleted only if the user asks
 - [ ] Working tree clean; no debug leftovers, throwaway code, or stray files

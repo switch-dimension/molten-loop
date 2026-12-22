@@ -65,8 +65,9 @@ To switch it off, say "stop auto mode" (or set `status: stopped`). The docs are 
    - A way to open a PR (`gh` signed in, or the platform's CLI). Without one, the furthest stop point is mt-review.
    - **gitleaks** or Docker is available for the secrets gate. If neither is, offer to install gitleaks now (mt-ship lists the options); auto mode will not push without it.
    - `molten-docs/config.md`: tracker or local. If it is missing, auto mode uses the plan as the task source and does not create the file.
+   - **Size and risk** (only when there is no spec yet): pick them from the brief and the code as **mt-discovery** does (`mt-discovery/references/sizes.md`).
    - **The rules the brief leaves open** (only when there is no discovery doc). List the groups as **mt-discovery** does (Workflow step 1), then check each rule in the brief against them: money, limits, eligibility, timing, who can do what. Note every rule the brief doesn't settle for some group or moment.
-3. **Kickoff.** One message. Say which steps will run, that it never merges, and the hard stops in one line. Then ask only what is not already known:
+3. **Kickoff.** One message. State the size and risk, and that the user can change them. Say which steps that size runs, that it never merges, and the hard stops in one line. Then ask only what is not already known:
    1. **The brief** (only when there is no discovery doc): what to build, for whom, and any must-haves or never-dos. A paragraph is enough.
    2. **How far should it go?**
       - 2a. Open a PR (recommended)
@@ -88,14 +89,20 @@ To switch it off, say "stop auto mode" (or set `status: stopped`). The docs are 
 
 ## Routing
 
+The size in `auto.md` decides which rows apply: steps the size leaves out are skipped by design, never by chance (`mt-discovery/references/sizes.md`).
+
+- **small:** **mt-build** (one-line plan and self-check) → **mt-review** with one reviewer if `risk: high` → **mt-ship**. No discovery, spec, plan or verify step, and no docs besides `auto.md`; log each result there.
+- **medium:** skip **mt-discovery** (the kickoff did its work and the brief is in `auto.md`) and **mt-plan**. **mt-spec** writes the combined medium spec; read the spec's `status` where the table says plan.
+- **large:** every row.
+
 Take the first row that matches. Rows marked loop-back add one to `loop_backs` in `auto.md`. After any loop-back **mt-build**, run **mt-verify** next, then follow the table again.
 
 | State of `molten-docs/loop/<slug>/` | Next |
 | --- | --- |
-| No `01-discovery.md` | **mt-discovery** |
+| Large, no `01-discovery.md` | **mt-discovery** |
 | Discovery says `molten_next_skill: mt-prototype`, no `02-prototype.md` | **mt-prototype** (prototype path only) |
 | No `03-spec.md`, or spec `draft` | **mt-spec** |
-| No `04-plan.md`, or plan `draft` | **mt-plan**, then stop if `stop_after: mt-plan` |
+| Large, no `04-plan.md`, or plan `draft` | **mt-plan**, then stop if `stop_after: mt-plan` |
 | Plan `approved` or `in-progress` | **mt-build** |
 | Plan `done`, no `05-verify.md` | **mt-verify** |
 | Verify `fail`, or `partial` for any reason other than the environment | **mt-build** to fix (loop-back) |
@@ -113,6 +120,8 @@ feature: <name>
 slug: <slug>
 created: <YYYY-MM-DD>
 status: running | paused | stopped | done
+size: small | medium | large
+risk: normal | high
 started_at: <first skill auto mode ran>
 stop_after: mt-ship | mt-review | mt-plan
 push: true | false

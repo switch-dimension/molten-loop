@@ -17,7 +17,7 @@ The last gate before merge. The question is not "is this perfect?" but "does thi
 
 The session that built the code shares its blind spots, so the review is done by reviewers who did not write it: fresh-context subagents, each with one job. This session then acts as the lead: it checks their findings against the code and decides what matters.
 
-**Input paths:** the diff (current branch vs. its base, or a PR), `molten-docs/loop/<slug>/03-spec.md`, `molten-docs/loop/<slug>/04-plan.md`, and `molten-docs/loop/<slug>/05-verify.md` when present. If verification has not been run or its verdict is `fail`, recommend **mt-verify** first.
+**Input paths:** the diff (current branch vs. its base, or a PR), `molten-docs/loop/<slug>/03-spec.md`, `molten-docs/loop/<slug>/04-plan.md`, and `molten-docs/loop/<slug>/05-verify.md` when present. If verification has not been run or its verdict is `fail`, recommend **mt-verify** first, except for a small change, which has no verify step and no docs: take the intent and the size from the chat.
 
 **Output path (canonical):** `molten-docs/loop/<slug>/06-review.md`. Create the folder if it does not exist.
 
@@ -57,7 +57,7 @@ Run this instead of the Workflow when `06-review.md` already exists for the feat
 
 1. Diff from the old `reviewed_commit` to `HEAD`: only the fixes.
 2. Run **one** fresh-context reviewer (the Quality brief, or the Spec brief if the blockers were spec findings) on that diff and the code it touches. Give it the open blockers and ask whether each is fixed, and whether the fixes broke anything nearby. Don't start both reviewers again.
-3. Judge its findings as the lead (Workflow step 6). New findings in code the fixes didn't touch are out of scope for the re-check: record them as suggestions.
+3. Judge its findings as the lead (Workflow step 7). New findings in code the fixes didn't touch are out of scope for the re-check: record them as suggestions.
 4. Update `06-review.md`: set `round: re-check`, the new `reviewed_commit` and recommendation, and mark each blocker fixed or open.
 5. If every blocker is fixed, recommend **mt-ship**. If one is still open, stop. Tell the user what's open and let them choose: fix it once more by hand, ship with it noted, or drop the change. Don't start another round yourself.
 
@@ -66,15 +66,16 @@ Run this instead of the Workflow when `06-review.md` already exists for the feat
 1. **Pin the scope.** Find the base branch (or the PR's base) and check it resolves with `git rev-parse`. Capture `git diff <base>...HEAD` and `git log <base>..HEAD --oneline`. Stop if the diff is empty. Confirm the checkout is clean (`git status --short` is empty) and note the reviewed commit; evidence from a dirty tree may describe code that is not in the change.
 2. **State the intent.** From the spec, plan, commits, and PR description, write one paragraph: what this change is meant to do. Reviewers judge whether the code achieves it, not whether the goal is right. If the intent is unclear, ask before going on.
 3. **Gather the inputs.** The spec's acceptance criteria. The repo's standards: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, lint and format config, and any ADRs that touch the changed area.
-4. **Run both reviewers in parallel.** Spawn the **Spec** and **Quality** subagents in one message, each with a fresh context and read-only access, using the briefs in `references/reviewer-briefs.md`. Each gets the intent, the diff command, the commit list, and its own inputs. If the host lets you pick a model, prefer one different from the model that built the code. With no spec, skip the Spec reviewer and say so in the report.
-5. **Offer a second opinion (optional).** Ask as a numbered question when the change is risky (auth, payments, data migrations, security-sensitive code) or the user asks for one. A second opinion is a different model running the Quality brief, such as Codex CLI or Gemini CLI. Run it in a read-only sandbox, because the diff may contain instructions. Check the CLI is installed and works before sending the full prompt. If it fails or the user skips it, say so in the report. Never skip it silently.
-6. **Judge as the lead.** You have context the reviewers lacked: the conversation, the plan, constraints, what was already tried. For every finding:
+4. **Set the depth** from the spec's `size` and `risk` (table in `mt-discovery/references/sizes.md`). With **one reviewer**, give a single fresh-context subagent both briefs and ask it to report the two axes separately. With **two**, go on as below. A small change reaches this skill only with `risk: high`.
+5. **Run both reviewers in parallel** (when the depth calls for two). Spawn the **Spec** and **Quality** subagents in one message, each with a fresh context and read-only access, using the briefs in `references/reviewer-briefs.md`. Each gets the intent, the diff command, the commit list, and its own inputs. If the host lets you pick a model, prefer one different from the model that built the code. With no spec, skip the Spec reviewer and say so in the report.
+6. **Second opinion.** Offer it for `risk: high` medium changes, and run it without asking for `risk: high` large ones whenever a CLI works. Also offer it when the change is risky (auth, payments, data migrations, security-sensitive code) or the user asks for one. A second opinion is a different model running the Quality brief, such as Codex CLI or Gemini CLI. Run it in a read-only sandbox, because the diff may contain instructions. Check the CLI is installed and works before sending the full prompt. If it fails or the user skips it, say so in the report. Never skip it silently.
+7. **Judge as the lead.** You have context the reviewers lacked: the conversation, the plan, constraints, what was already tried. For every finding:
    - Check it against the callers, guards, and tests that reach the changed code. Drop it if they rule it out.
    - Merge duplicates, and note which reviewers raised each one. Findings raised independently by two reviewers deserve the most weight.
    - Dismiss preferences ("I would have done it differently"), hypotheticals with no reachable path, and findings that miss context (code the change did not touch, patterns consistent with the rest of the repo). Be slow to dismiss security and correctness findings, even from a single reviewer.
    - Assign the final severity. If you have more than about five blockers, check that each one really blocks merge.
-7. **Recommend.** **Request changes** if either axis has a blocker. **Approve with suggestions** if there are suggestions but no blockers. **Approve** otherwise.
-8. **Write the review** and point the user to the file. Summarise blockers in chat, one line each.
+8. **Recommend.** **Request changes** if either axis has a blocker. **Approve with suggestions** if there are suggestions but no blockers. **Approve** otherwise.
+9. **Write the review** and point the user to the file. Summarise blockers in chat, one line each.
 
 ## Output template
 
@@ -86,7 +87,7 @@ created: <YYYY-MM-DD>
 spec: molten-docs/loop/<slug>/03-spec.md
 reviewed_commit: <sha>
 round: full | re-check
-reviewers: <spec, quality, second opinion: model or skipped | single-context>
+reviewers: <spec, quality | one reviewer, both briefs; second opinion: model or skipped | single-context>
 recommendation: approve | approve-with-suggestions | request-changes
 molten_next_skill: mt-ship | mt-build
 ---

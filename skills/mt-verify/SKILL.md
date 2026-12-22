@@ -21,6 +21,8 @@ metadata:
 
 **Next skill:** **mt-review**.
 
+**By size** (`mt-discovery/references/sizes.md`): **small** changes skip this step; mt-build's self-check covers them. **Medium** writes the short report: the front matter, the Acceptance criteria table with a link to the tests, and Not verified if anything wasn't. **Large** writes the full report. Leave out any section with nothing to say.
+
 ## Operating Rules
 
 - At the start of interactive runs, advise the user: "The best way to interact with this skill is to use voice mode to dictate your feedback."
@@ -77,6 +79,7 @@ molten_next_skill: mt-review
 | --- | --- | --- |
 | AC-1 | pass / fail / not verified | test name, command output, screenshot, observation |
 
+<!-- Large only below this line; leave out any section with nothing to say. -->
 ## Edge cases & error states tried
 ## Failures found and fixed (cause → fix → regression test)
 ## Not verified (and why)
