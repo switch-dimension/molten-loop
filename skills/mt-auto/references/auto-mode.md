@@ -18,6 +18,7 @@ Skip the voice-mode advice. Skip offers that need a yes (squash commits, create 
 Do not guess on these. Stop the step instead:
 
 - **Scope would change.** The spec or plan turns out wrong in a way that adds, drops or changes an acceptance criterion. Corrections that keep every criterion intact are fine; record them as decisions.
+- **A rule isn't settled.** A rule about money, eligibility or timing that the brief and the kickoff answers don't settle for some group or moment. Don't pick a default for these: they change what users pay or can do.
 - **The brief can't be pinned down.** Discovery cannot state the problem, who has it and what success looks like from the brief and the code.
 - **A spec boundary needs a person.** Anything under the spec's **Never** list. Items under **Ask first** may go ahead only when they are reversible on the feature branch (a new dependency, an additive migration on a feature database branch); record each as a decision. Anything else under Ask first stops.
 - **Something irreversible or shared is next:** destructive data or schema changes outside a feature database branch (drops, renames, backfills), production deploys, merging, force-pushing, rewriting pushed history, deleting branches or databases, spending money, or contacting people outside the team.

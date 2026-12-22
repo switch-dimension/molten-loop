@@ -24,7 +24,7 @@ Per-skill versions in skill front matter (independent of repo tags):
 | Skill | Version in `SKILL.md` |
 | --- | --- |
 | mt-ask | 0.1.0 |
-| mt-auto | 0.1.0 |
+| mt-auto | 0.2.0 |
 | mt-brand | 1.3.0 |
 | mt-design | 1.9.0 |
 | mt-build | 0.7.0 |
@@ -42,6 +42,11 @@ Per-skill versions in skill front matter (independent of repo tags):
 | mt-verify | 0.6.0 |
 
 ## [Unreleased]
+
+### Added
+
+- **Discovery asks who a rule applies to.** mt-discovery lists the attributes in your code and docs that split people, products, orders or time into groups. For each rule you give it asks whether it's the same for each group, then asks once for any case you'd handle differently. It plays the rules back in chat as worked examples with real numbers, one row per group.
+- **mt-auto asks about open rules at kickoff.** Its one kickoff message now includes a short question, with a recommended answer, for each rule the brief leaves open. A rule about money, eligibility or timing that's still unsettled is a hard stop, not a default.
 
 ### Changed
 

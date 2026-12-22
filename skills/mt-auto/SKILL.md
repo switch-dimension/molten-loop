@@ -3,7 +3,7 @@ name: mt-auto
 description: "Molten Loop — auto mode. Runs the rest of the Agent Development Loop unattended, from a brief or from wherever a feature is (for example after a manual discovery), up to an open PR. Logs every decision it makes for you in `molten-docs/loop/<slug>/auto.md` and stops only for what it must not decide. Use for auto mode, \"take it from here\" or building a feature autonomously."
 metadata:
   author: switch-dimension
-  version: "0.1.0"
+  version: "0.2.0"
   molten-version: "3.2.0"
   molten-suite: molten-os
   molten-category: dev-loop
@@ -65,6 +65,7 @@ To switch it off, say "stop auto mode" (or set `status: stopped`). The docs are 
    - A way to open a PR (`gh` signed in, or the platform's CLI). Without one, the furthest stop point is mt-review.
    - **gitleaks** or Docker is available for the secrets gate. If neither is, offer to install gitleaks now (mt-ship lists the options); auto mode will not push without it.
    - `molten-docs/config.md`: tracker or local. If it is missing, auto mode uses the plan as the task source and does not create the file.
+   - **The rules the brief leaves open** (only when there is no discovery doc). List the groups as **mt-discovery** does (Workflow step 1), then check each rule in the brief against them: money, limits, eligibility, timing, who can do what. Note every rule the brief doesn't settle for some group or moment.
 3. **Kickoff.** One message. Say which steps will run, that it never merges, and the hard stops in one line. Then ask only what is not already known:
    1. **The brief** (only when there is no discovery doc): what to build, for whom, and any must-haves or never-dos. A paragraph is enough.
    2. **How far should it go?**
@@ -72,6 +73,9 @@ To switch it off, say "stop auto mode" (or set `status: stopped`). The docs are 
       - 2b. Stop after the plan, so I can check the spec and plan first
       - 2c. Stop after review, with nothing pushed
    3. **OK to commit to a feature branch and push it?** (needed for 2a)
+   4. **Rules the brief leaves open** (from preflight, only when there are some). One short question each, naming the groups: "Is X the same for A, B and C, or do any work differently?", with your recommended answer. The user can reply "all as recommended". End with: "Is there any case where you'd do something different?"
+
+   Record the answers in the Brief section of `auto.md`, and each recommended answer the user accepted under Decisions made for you with `by: you`.
 
    Then write `auto.md` from the template below with `status: running`, and say: "Auto mode is on for **<slug>**. Say 'stop auto mode' to take over."
 4. **Resume (paused runs only).** Show the stop from `auto.md`, ask for what is missing, record the answer under Decisions made for you with `by: you`, clear Stops, set `status: running`, and continue from the step that stopped.
