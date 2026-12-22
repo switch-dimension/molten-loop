@@ -27,21 +27,30 @@ Per-skill versions in skill front matter (independent of repo tags):
 | mt-auto | 0.1.0 |
 | mt-brand | 1.3.0 |
 | mt-design | 1.9.0 |
-| mt-build | 0.6.0 |
-| mt-discovery | 0.5.0 |
-| mt-guide | 0.9.0 |
+| mt-build | 0.7.0 |
+| mt-discovery | 0.6.0 |
+| mt-guide | 0.10.0 |
 | mt-landing | 1.2.0 |
-| mt-plan | 0.6.0 |
-| mt-prototype | 0.6.0 |
-| mt-review | 0.7.0 |
+| mt-plan | 0.7.0 |
+| mt-prototype | 0.7.0 |
+| mt-review | 0.8.0 |
 | mt-ship | 0.6.0 |
 | mt-search | 1.0.0 |
 | mt-skill-manage | 1.5.0 |
-| mt-spec | 0.5.0 |
+| mt-spec | 0.6.0 |
 | mt-validate | 1.2.1 |
-| mt-verify | 0.5.0 |
+| mt-verify | 0.6.0 |
 
 ## [Unreleased]
+
+### Changed
+
+- **Fewer review rounds.** mt-review does one full review per feature. After fixes it runs a re-check with one reviewer on the fixes only, then stops: a blocker still open goes to you to decide, not into another round.
+- **Blockers mean real problems.** A blocker is now wrong behaviour a user can reach, lost data, a security hole or a spec violation a user would notice. A missing test for code that's shown to be right is a suggestion.
+- **Small suggestions get applied.** When nothing blocks, mt-review applies small suggestions (tests, names, wording) itself, without another verify or review. Suggestions you pass on aren't raised again.
+- **Re-verify only what changed.** After review fixes, mt-verify runs the suite and re-checks only the criteria the fixes touch.
+- **Fewer "carry on?" prompts.** Each loop step starts the next one itself once it's done (and approved where it needs approval). It still asks before mt-ship, which pushes. mt-build no longer pauses at a green checkpoint.
+- **Fewer questions you can't answer.** Skills decide and record anything that wouldn't change what a user sees, pays or can do, and still ask about anything hard to undo. mt-spec only asks you to confirm assumptions users would notice.
 
 ## [3.2.0] - 2026-11-26
 

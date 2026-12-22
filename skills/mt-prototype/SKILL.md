@@ -3,7 +3,7 @@ name: mt-prototype
 description: "Molten Loop — optional step before the spec. Builds a clickable UX mockup with fake data (default) or a time-boxed technical prototype for one feasibility question. Writes `molten-docs/loop/<slug>/02-prototype.md`. Use to mock up, wireframe, preview the UX, spike or de-risk a feature. Not for production code (use mt-build)."
 metadata:
   author: switch-dimension
-  version: "0.6.0"
+  version: "0.7.0"
   molten-version: "3.2.0"
   molten-suite: molten-os
   molten-category: dev-loop
@@ -47,7 +47,8 @@ If both are risky, do the prototype first: a mockup of something that can't be b
 - Keep throwaway code isolated from production code and never merge it in as-is. Its lasting outputs are the decisions, not the code.
 - If `molten-docs/design/design.md` exists, use its tokens for any UI.
 - Stop once the question is answered or the user is happy with the experience.
-- Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`).
+- Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`). If the answer wouldn't change what a user sees, pays or can do, don't ask: decide, note it in this step's doc, and move on. Still ask about anything hard to undo, such as a data migration, a public API or deleting data.
+- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request.
 
 ## Workflow
 

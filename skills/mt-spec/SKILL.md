@@ -3,7 +3,7 @@ name: mt-spec
 description: "Molten Loop — Agent Development Loop step 2. Turns discovery (and any prototype) into a testable spec: acceptance criteria, data shape, edge cases and non-goals. Writes `molten-docs/loop/<slug>/03-spec.md`. Use for a spec, PRD, requirements or acceptance criteria. Not for task breakdown (use mt-plan)."
 metadata:
   author: switch-dimension
-  version: "0.5.0"
+  version: "0.6.0"
   molten-version: "3.2.0"
   molten-suite: molten-os
   molten-category: dev-loop
@@ -31,13 +31,14 @@ Define **what** will be built and how we'll know it works — before any code. T
 - Carry forward prototype and mockup decisions (including the mockup's implied data contract); flag any spec item that contradicts them.
 - Keep open questions visible — do not silently resolve them with guesses.
 - Keep the spec a living document: if scope changes during later steps, update the spec first.
-- Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`).
+- Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`). If the answer wouldn't change what a user sees, pays or can do, don't ask: decide, note it in this step's doc, and move on. Still ask about anything hard to undo, such as a data migration, a public API or deleting data.
+- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request.
 - Do not write application code while this skill is active.
 
 ## Workflow
 
 1. Read discovery, any prototype learnings, and relevant code.
-2. **List assumptions** (stack, scope, users, data) and confirm them with the user.
+2. **List assumptions** (stack, scope, users, data). Ask the user to confirm only the ones that change what customers or staff see, pay or can do, and anything hard to undo. Decide the purely technical ones yourself and record them under Assumptions.
 3. Draft the spec using the template below.
 4. Review gaps with the user: missing edge cases, unclear acceptance criteria, unresolved questions, anything that crosses a boundary.
 5. Finalise and write the spec; point the user to the file. Set `status: approved` only on explicit sign-off.
@@ -80,7 +81,7 @@ molten_next_skill: mt-plan
 
 ## Done checklist
 
-- [ ] Assumptions listed and confirmed
+- [ ] Assumptions listed; the ones users would notice confirmed, the technical ones decided and recorded
 - [ ] Every requirement has at least one numbered acceptance criterion
 - [ ] Non-goals and boundaries listed
 - [ ] Edge cases and error states covered

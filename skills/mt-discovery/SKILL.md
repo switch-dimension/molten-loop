@@ -3,7 +3,7 @@ name: mt-discovery
 description: "Molten Loop — Agent Development Loop step 1. Interviews you about a feature before any code: goals, users, constraints, codebase context and the riskiest unknown. Writes `molten-docs/loop/<slug>/01-discovery.md`. Use to start a new feature, \"figure out what we're building\" or \"interview me\". Not for idea validation (use mt-validate)."
 metadata:
   author: switch-dimension
-  version: "0.5.0"
+  version: "0.6.0"
   molten-version: "3.2.0"
   molten-suite: molten-os
   molten-category: dev-loop
@@ -29,6 +29,7 @@ Interview the user until you understand what they actually want. Discovery comes
 - Probe vague answers ("it should be easy", "like Notion") by asking for a concrete example or observable outcome.
 - Separate **facts**, **assumptions**, and **open questions**. Do not silently turn a guess into a fact.
 - Do not propose solutions or write application code while this skill is active. Reflecting back understanding is fine.
+- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request.
 
 ## Workflow
 
@@ -46,7 +47,7 @@ Interview the user until you understand what they actually want. Discovery comes
 4. **Surface risks.** Ask what would make this fail or what the user is least sure about. Name the **riskiest unknown** (UX, technical feasibility, data, third-party dependency).
 5. **Play it back.** Summarise your understanding in 5–8 lines and ask the user to correct it. Stop interviewing when corrections stop — do not pad.
 6. **Recommend the next step.** Default to **mt-spec**. Recommend an optional detour only when it earns its cost: **mt-prototype** if the user needs to see and iterate on the UX before committing (mockup path), or if the riskiest unknown is technical feasibility (prototype path). In interactive runs, also mention that **mt-auto** can take it from here, unattended, up to an open PR.
-7. **Write the discovery doc** and point the user to the file.
+7. **Write the discovery doc**, point the user to the file, and start the recommended step (see Carry on).
 
 ## Output template
 

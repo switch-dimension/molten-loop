@@ -3,7 +3,7 @@ name: mt-guide
 description: "Molten Loop — the \"start here\" router. Reads `molten-docs/` to show where each feature is and recommends the next skill, and can add a Molten Loop section to `AGENTS.md`. Use for \"what's next\", \"where do I start\", which skill to use, or setting up Molten Loop."
 metadata:
   author: switch-dimension
-  version: "0.9.0"
+  version: "0.10.0"
   molten-version: "3.2.0"
   molten-suite: molten-os
   molten-category: utility
@@ -128,7 +128,8 @@ The spec is the handoff between the two disciplines. The product flow feeds the 
 | `loop/<slug>/04-plan.md` `done`, no verify | Built | **mt-verify** |
 | `loop/<slug>/05-verify.md` `verdict: fail` / `partial` | Not proven | **mt-build** to fix, then **mt-verify** again |
 | `loop/<slug>/05-verify.md` `verdict: pass`, no review | Proven | **mt-review** |
-| `loop/<slug>/06-review.md` `request-changes` | Changes needed | **mt-build** for the fixes, then **mt-verify** and **mt-review** |
+| `loop/<slug>/06-review.md` `request-changes`, `round: full` | Changes needed | **mt-build** for the fixes, then **mt-verify** on what they touch and an **mt-review** re-check |
+| `loop/<slug>/06-review.md` `request-changes`, `round: re-check` | Blocker still open after the re-check | The user decides: fix it once more by hand, ship with it noted, or drop the change. Don't start another review round |
 | `loop/<slug>/06-review.md` `approve` / `approve-with-suggestions`, no ship | Ready to ship | **mt-ship** |
 | `loop/<slug>/07-ship.md` `result: blocked` | Ship gate failed | The skill named under "Blocked on" (usually **mt-build** → **mt-verify**), then **mt-ship** again |
 | `loop/<slug>/07-ship.md` `result: pr-open` | PR open | Human merges; then **mt-discovery** for the next feature |

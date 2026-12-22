@@ -3,7 +3,7 @@ name: mt-build
 description: "Molten Loop — Agent Development Loop step 4. Implements an approved plan one slice at a time with red-green-refactor on a feature branch, committing each green task and updating the task source (tracker or plan). Use to build, implement or start coding a planned feature. Not without a plan, or for spikes (use mt-prototype)."
 metadata:
   author: switch-dimension
-  version: "0.6.0"
+  version: "0.7.0"
   molten-version: "3.2.0"
   molten-suite: molten-os
   molten-category: dev-loop
@@ -42,7 +42,8 @@ Turn the plan into working, tested code — one small slice at a time. The loop 
   - **Plan** (no tracker, or `tracker_sync: false`): tick the plan's checkboxes, and don't create or update task issues.
   - If the tracker is unreachable, keep going, list the pending status updates in your summary to the user, and push them once it's back. Don't park them in the plan.
   - Never create, close, or edit issues outside the current feature's parent.
-- Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`).
+- Ask every question as plain numbered text in chat; for finite choices, list lettered options under the question (1a, 1b, 1c). Do not use agent question tools (`AskUserQuestion`, `AskQuestion`, `request_user_input`). If the answer wouldn't change what a user sees, pays or can do, don't ask: decide, note it in this step's doc, and move on. Still ask about anything hard to undo, such as a data migration, a public API or deleting data.
+- **Carry on.** When this step is done, and approved where it needs approval, say in one line which step comes next and start it, so the user doesn't have to type its command. Stop instead when the user asked to stop or skip, or when the next step needs a decision only they can make. Before **mt-ship**, ask once, since it pushes and opens a pull request.
 
 ## The loop
 
@@ -55,7 +56,7 @@ For each task in the plan:
 5. **Refactor** — remove duplication and improve names while everything stays green. Do not change behaviour here.
 6. **Check** — run the task's `verify` step from the plan (tests, lint, type-check, build, or a manual check).
 7. **Save** — mark the task done in the task source (with a tracker, **finish** the issue as below; without one, tick the plan checkbox) and make one small commit with a message that says what and why, including the issue key if there is one. Only commit if the user has asked for commits in this project; otherwise leave changes staged and say so. With a tracker, **finish** the issue with the commit (or "staged, not committed") and the verify result.
-8. **Checkpoint** — at the end of each phase, run the full suite, summarise progress, and pause for the user before starting the next phase. With a tracker, post the checkpoint summary as a comment on the parent issue.
+8. **Checkpoint** — at the end of each phase, run the full suite and give a one-line progress update. If it's green and nothing needs a decision, carry straight on to the next phase. Pause only when something does: a red suite you can't fix within the task, or a plan or spec that turns out to be wrong. With a tracker, post the checkpoint summary as a comment on the parent issue.
 
 ## Running a wave in parallel
 
@@ -68,7 +69,7 @@ Optional. A single agent working down the plan does not need any of this: stay o
 - **Who records status.** Each worktree has its own copy of `molten-docs/`.
   - With the tracker as task source, each agent updates its own issue, and nobody edits task status in the plan.
   - With the plan as task source, only the main session (on the feature branch) ticks the plan, after each task branch merges back; agents in worktrees don't edit the plan file.
-- **Checkpoints still gate.** Do not start the next wave across a checkpoint until every task branch in the current phase has merged and the full suite passes on the feature branch.
+- **Checkpoints still gate the merge.** Do not start the next wave across a checkpoint until every task branch in the current phase has merged and the full suite passes on the feature branch.
 
 ## Done checklist
 
