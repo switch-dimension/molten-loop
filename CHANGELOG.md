@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Tag | When to use |
 | --- | --- |
-| **`v3.2.0`** (recommended) | **mt-ask** for discussion without implementation, update notices in mt-guide, and a Claude Code plugin. |
+| **`v3.3.0`** (recommended) | A lighter loop: changes are sized small, medium or large, reviews are capped, steps carry on by themselves, and discovery checks each rule against the groups it could differ for. |
+| **`v3.2.0`** | **mt-ask** for discussion without implementation, update notices in mt-guide, and a Claude Code plugin. |
 | **`v3.1.0`** | Auto mode: **mt-auto** runs the loop unattended up to an open PR, logging every decision in `auto.md`. |
 | **`v3.0.0`** | Loop docs in one numbered folder per run: `molten-docs/loop/<slug>/`. mt-ship offers to create a changelog. |
 | **`v2.0.0`** | Molten Loop: the Agent Development Loop, skills renamed to `mt-*`, mt-mockup merged into mt-prototype. |
@@ -42,6 +43,10 @@ Per-skill versions in skill front matter (independent of repo tags):
 | mt-verify | 0.6.0 |
 
 ## [Unreleased]
+
+## [3.3.0] - 2026-12-23
+
+A lighter loop that asks better questions: less process for small changes, fewer approvals and review rounds, and discovery that finds the rules you didn't mention.
 
 ### Added
 
