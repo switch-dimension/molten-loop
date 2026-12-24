@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Tag | When to use |
 | --- | --- |
-| **`v3.3.0`** (recommended) | A lighter loop: changes are sized small, medium or large, reviews are capped, steps carry on by themselves, and discovery checks each rule against the groups it could differ for. |
+| **`v3.5.0`** (recommended) | Small changes stay in discovery. Medium features get a short spec, tests and a self-check in one session. |
+| **`v3.3.0`** | A lighter loop: changes are sized small, medium or large, reviews are capped, steps carry on by themselves, and discovery checks each rule against the groups it could differ for. |
 | **`v3.2.0`** | **mt-ask** for discussion without implementation, update notices in mt-guide, and a Claude Code plugin. |
 | **`v3.1.0`** | Auto mode: **mt-auto** runs the loop unattended up to an open PR, logging every decision in `auto.md`. |
 | **`v3.0.0`** | Loop docs in one numbered folder per run: `molten-docs/loop/<slug>/`. mt-ship offers to create a changelog. |
@@ -43,6 +44,18 @@ Per-skill versions in skill front matter (independent of repo tags):
 | mt-verify | 0.6.0 |
 
 ## [Unreleased]
+
+## [3.5.0] - 2026-12-24
+
+Small changes now stay in discovery. For a typical feature, approve the rules in chat and mt-build takes it from there in the same session.
+
+### Changed
+
+- **Discovery** checks each field a rule touches, then asks about mixed cases, costs, exceptions, actions the business initiates and other people affected.
+- **Small changes** go straight from a build and self-check in mt-discovery to mt-ship, without a separate spec or build step.
+- **Medium changes** get a short spec in `03-spec.md`, a test for each rule and a self-check in mt-build. High-risk changes get additional tests for ways the rules could fail. Bug fixes still start with a failing test.
+- **Independent review** runs for medium changes when requested, when the diff exceeds about 400 lines outside tests, or when a fault takes multiple attempts to fix. Large changes keep the full loop.
+- **Shipping** reuses passing checks for medium changes when the code is unchanged in the same session. Push approval still applies.
 
 ## [3.3.0] - 2026-12-23
 

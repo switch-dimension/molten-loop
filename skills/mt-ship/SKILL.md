@@ -4,7 +4,7 @@ description: "Molten Loop — Agent Development Loop step 7. Re-runs build, test
 metadata:
   author: switch-dimension
   version: "0.7.0"
-  molten-version: "3.3.0"
+  molten-version: "3.5.0"
   molten-suite: molten-os
   molten-category: dev-loop
   molten-tier: core
@@ -19,7 +19,7 @@ Get an approved change into a clean, safe, well-explained pull request, then lea
 
 **By size** (`mt-discovery/references/sizes.md`):
 - **Small:** there is no spec, plan, verify or review doc. Ready means mt-build's self-check passed (and a one-reviewer **mt-review** approved, for `risk: high`). Run Tidy, Gates and the Pull request as usual, take the PR summary from the chat, write no ship report or retro, and report the gates in chat.
-- **Medium:** there is no plan or verify report. The tasks and the Evidence table are in `03-spec.md`, and its `status` stands in for the plan's. Ready means every criterion in the Evidence table is `pass`, or `not verified` with a reason you list in the PR. Keep the retro to the three most useful points.
+- **Medium:** there is no plan, verify report, ship report or retro. The tasks are in `03-spec.md`, and its `status` stands in for the plan's. Ready means mt-build's self-check passed (and its risk pass, for `risk: high`). Run Tidy, Gates and the Pull request as usual, but don't run again a gate that already passed in this session on the same code, take the PR summary from the spec, and report the gates in chat in a few lines. Ask the user one question at most, and only if there is a real choice to make about how to finish.
 - **Large:** everything below.
 
 **Output paths (canonical):**
@@ -123,7 +123,7 @@ Run it for medium and large changes (not small), and keep it short. Follow [refe
 <one or two sentences from the spec's objective, then the smallest view that makes the change clear: a short diagram, call tree, or before/after sketch>
 
 ## Evidence
-- Acceptance criteria: <n> of <n> pass — see molten-docs/loop/<slug>/05-verify.md (medium: the Evidence table in 03-spec.md)
+- Acceptance criteria: <n> of <n> pass — see molten-docs/loop/<slug>/05-verify.md (medium: the tests for the rules table in 03-spec.md)
 - **Before:** <screenshot, output, or failing test>
 - **After:** <screenshot, output, or passing test>
 - Gates: build ✓ · tests ✓ · lint ✓ · types ✓ · secrets ✓ · deps ✓ · preview ✓

@@ -4,7 +4,7 @@ description: "Molten Loop — the \"start here\" router. Reads `molten-docs/` to
 metadata:
   author: switch-dimension
   version: "0.10.0"
-  molten-version: "3.3.0"
+  molten-version: "3.5.0"
   molten-suite: molten-os
   molten-category: utility
   molten-tier: core

@@ -7,7 +7,7 @@
 Molten Loop is a set of AI agent skills from [Switch Dimension](https://switchdimension.com) and AI builder YouTuber [Rob Shocks](https://youtube.com/robshocks). It splits the work into two disciplines:
 
 - **Product Engineering: are we building the right thing?** Challenge the idea, then give it a brand, a design system and a landing page to test with real people.
-- **Software Engineering: are we building it well?** Run each feature through the Agent Development Loop. Your coding agent discovers and specs the feature, plans it, builds it in thin tested slices, proves every acceptance criterion, reviews the change, ships it as a clean, secret-scanned pull request, and runs a retro that improves the loop for next time.
+- **Software Engineering: are we building it well?** Your coding agent works out the rules with you, builds and checks the change, then prepares a pull request with evidence. Large changes also get a plan, independent verification and review.
 
 Drop this prompt into your AI agent to get started:
 
@@ -26,7 +26,7 @@ Every skill writes its output as Markdown under `molten-docs/`, so each step bui
 | Discipline | Skills | You end up with |
 | --- | --- | --- |
 | **Product Engineering** (once per product) | mt-validate → mt-brand → mt-design → mt-landing | A validated idea and a landing page to test it |
-| **Software Engineering** (once per feature) | mt-discovery → mt-spec → mt-build → mt-review → mt-ship, plus mt-plan and mt-verify for large changes, and optional mt-prototype and mt-auto (auto mode) | A reviewed, secret-scanned pull request with evidence for every acceptance criterion |
+| **Software Engineering** (once per feature) | mt-discovery → mt-build → mt-ship for most features. Large changes add mt-spec, mt-plan, mt-verify and mt-review. Optional mt-prototype and mt-auto | A secret-scanned pull request with evidence |
 | **Utility skills** | mt-guide, mt-ask, mt-search, mt-skill-manage | Routing, discussion, research and skill management. Start with **mt-guide** if you're unsure which skill to use |
 
 You don't need both. Testing an idea? Use Product Engineering on its own. Working in an existing codebase? Run Software Engineering once per feature.
@@ -51,16 +51,16 @@ Add a waitlist or a paid pre-order and you get the only feedback that counts: wi
 
 Today's models can already plan, code and test. The Agent Development Loop adds the three things they don't do unprompted:
 
-- **It finds what you didn't say.** mt-discovery asks before any code is written, and checks each rule against the kinds of customer, product and moment it could differ for.
-- **It gets a second pair of eyes.** mt-review has the change read by reviewers who didn't write it, and only reports what it can show in the code.
-- **It won't ship anything unsafe.** mt-ship scans for secrets, re-runs the checks, and never merges.
+- **It finds what you didn't say.** mt-discovery checks the fields in your data and asks about exceptions, commitments and people the records might leave out.
+- **It checks the change.** Small and medium changes get a self-check. For medium changes, mt-review brings in a reviewer if you ask, the diff exceeds roughly 400 lines outside tests, or a fault takes multiple attempts to fix. Large changes always get independent review.
+- **It checks before pushing.** mt-ship scans for secrets, checks the build and tests, and leaves the merge to you.
 
 Everything else scales with the change. mt-discovery sizes each one, and the size decides the steps:
 
 | Size | For | Steps | You approve |
 | --- | --- | --- | --- |
-| **Small** | A value, wording, one rule, a fix in one place | A few questions in chat → mt-build → mt-ship. No docs | The PR |
-| **Medium** (default) | One feature in one area | mt-discovery → mt-spec (one short file) → mt-build, which also proves it → mt-review → mt-ship | The rules, then the PR |
+| **Small** | A value, wording, one rule, a fix in one place | mt-discovery builds and checks the change in chat → mt-ship. No docs | The PR |
+| **Medium** (default) | One feature in one area | mt-discovery → mt-build writes the short spec, builds and checks the feature → mt-ship | The rules, then the PR |
 | **Large** | Several areas, a data migration, new infrastructure | Every step below | Spec, plan, then the PR |
 
 Changes that touch money, login or personal data get a deeper review, not more documents. Steps start the next one themselves, so you aren't typing commands or approving each stage. The early steps pick up `brand.md` and `design.md` when they exist, so what you build matches what you tested.
@@ -69,12 +69,12 @@ Changes that touch money, login or personal data get a deeper review, not more d
 | --- | --- | --- |
 | 1 | **mt-discovery** | Interviews you before any code is written and sizes the change. Checks every rule against the groups it could differ for, and plays them back as worked examples. Writes `01-discovery.md` for large changes. |
 | optional | **mt-prototype** | See or test the feature before you spec it. Mainly a clickable UX mockup with mocked data and a fake API, either throwaway or as real pages in your app. When the risk is technical, it builds a time-boxed prototype that answers one feasibility question instead. Writes `02-prototype.md`. |
-| 2 | **mt-spec** | Turns discovery into a testable spec. For a medium change that's one short file: rules with worked examples, acceptance criteria and the task list. Large changes get the full spec. Writes `03-spec.md`. |
+| 2 (large only) | **mt-spec** | Turns discovery into a testable spec in `03-spec.md`. |
 | large only | **mt-plan** | Breaks the spec into ordered vertical-slice tasks with checkpoints, grouped into parallel waves so several agents or people can work at once. Says whether the feature needs a database branch. Writes `04-plan.md`. |
-| 3 | **mt-build** | Builds the tasks on a feature branch with tests, in a fresh context. For a medium change it then proves each acceptance criterion against the real app and records the evidence. Never weakens a test to get green. |
+| 3 | **mt-build** | For medium changes, writes `03-spec.md` in the same session, builds with tests for each rule and checks the result. For large changes, builds from the plan in a fresh context when available. |
 | large only | **mt-verify** | A separate proof step: checks every acceptance criterion against evidence (tests, the real app). Also the debugger when something is broken. Writes `05-verify.md`. |
-| 4 | **mt-review** | Has the change reviewed by fresh-context reviewers who didn't write it, and checks each finding against the code. One full review, then one re-check of the fixes. Depth follows size and risk, with an optional second opinion from another model. Writes `06-review.md`. |
-| 5 | **mt-ship** | Re-runs build, tests, lint and type-check, scans the branch for secrets with gitleaks, audits dependencies, tidies commits, updates docs and changelog, writes the PR with evidence and a "merge danger" call, and watches CI and the preview deploy. It never merges. Writes `07-ship.md`. |
+| 4 (when needed) | **mt-review** | Has the change reviewed by fresh-context reviewers who didn't write it, and checks each finding against the code. One full review, then one re-check of the fixes. Depth follows size and risk, with an optional second opinion from another model. Writes `06-review.md`. |
+| 5 | **mt-ship** | Checks build, tests, lint and type-check (medium changes reuse passing results from this session on unchanged code), scans the branch for secrets with gitleaks, audits dependencies, tidies commits, updates docs and changelog, writes the PR with evidence and a "merge danger" call, and watches CI and the preview deploy. It never merges. Writes `07-ship.md`. |
 | auto mode | **mt-auto** | Runs the rest of the loop unattended, from a brief or from wherever the feature is, up to an open PR. Logs every decision it made for you in `auto.md` and pauses only for what it must not decide. See [Auto mode](#auto-mode). |
 
 Each run of the loop, whether it's a feature, a fix or a refactor, gets one folder, with its docs numbered in loop order:
@@ -174,7 +174,7 @@ For a Claude Code plugin install, run `claude plugin update molten-loop@molten-l
 
 ## Changelog
 
-Release history and version notes: [CHANGELOG.md](CHANGELOG.md). Current release: **v3.3.0**.
+Release history and version notes: [CHANGELOG.md](CHANGELOG.md). Current release: **v3.5.0**.
 
 ## License
 
